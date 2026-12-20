@@ -1,11 +1,11 @@
 # Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25448897.svg)](https://doi.org/10.5281/zenodo.25448897)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449303.svg)](https://doi.org/10.5281/zenodo.25449303)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(Init%20only)-1B3B6F.svg)](lean/w7-local-pair/lean-toolchain)
 
 **Author:** Keven Crick (`kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))  
-**Version:** `1.1.1` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25448897`](https://doi.org/10.5281/zenodo.25448897) (Concept DOI: [`10.5281/zenodo.25440582`](https://doi.org/10.5281/zenodo.25440582))  
+**Version:** `1.1.1` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25449303`](https://doi.org/10.5281/zenodo.25449303) (Concept DOI: [`10.5281/zenodo.25440582`](https://doi.org/10.5281/zenodo.25440582))  
 **Paper:** [`paper/main.pdf`](paper/main.pdf)  
 **Scope & Priority:** Strictly non-LC-CSS prime-qudit (`GF(3)`, `GF(5)`) and binary (`GF(2)`) 4-block quantum LDPC stabilizer codes with **dual-ISA (`x86_64 == aarch64`) exact branch-and-bound distance certificates** and **pure-`Init` Lean `4.37.0` algebraic non-LC-CSS obstruction libraries**. Practical circuit-level decoding is outside this release; no code-table claim is made. **Priority is unassessed** (dated December 20, 2026 comparison).
 

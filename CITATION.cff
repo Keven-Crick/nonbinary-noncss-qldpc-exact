@@ -4,7 +4,7 @@ type: software
 title: "Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions"
 version: 1.1.1
 date-released: 2026-12-20
-doi: "10.5281/zenodo.25448897"
+doi: "10.5281/zenodo.25449303"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/nonbinary-noncss-qldpc-exact"
 authors:
