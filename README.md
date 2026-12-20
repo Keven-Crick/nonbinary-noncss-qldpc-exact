@@ -5,7 +5,7 @@
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(Init%20only)-1B3B6F.svg)](lean/w7-local-pair/lean-toolchain)
 
 **Author:** Keven Crick (`kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))  
-**Version:** `1.1.0` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25448897`](https://doi.org/10.5281/zenodo.25448897) (Concept DOI: [`10.5281/zenodo.25440582`](https://doi.org/10.5281/zenodo.25440582))  
+**Version:** `1.1.1` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25448897`](https://doi.org/10.5281/zenodo.25448897) (Concept DOI: [`10.5281/zenodo.25440582`](https://doi.org/10.5281/zenodo.25440582))  
 **Paper:** [`paper/main.pdf`](paper/main.pdf)  
 **Scope & Priority:** Strictly non-LC-CSS prime-qudit (`GF(3)`, `GF(5)`) and binary (`GF(2)`) 4-block quantum LDPC stabilizer codes with **dual-ISA (`x86_64 == aarch64`) exact branch-and-bound distance certificates** and **pure-`Init` Lean `4.37.0` algebraic non-LC-CSS obstruction libraries**. Practical circuit-level decoding is outside this release; no code-table claim is made. **Priority is unassessed** (dated December 20, 2026 comparison).
 
@@ -35,10 +35,19 @@ sha256sum --strict -c SHA256SUMS
 python3 repro/verify_all.py
 ```
 
-## What's New in `v1.1.0` (Full Publication-Grade Manuscript)
+## What's New in `v1.1.1` (Full Publication-Grade Manuscript)
 
 - Upgraded `paper/main.pdf` from the initial 2-page release note to a complete publication-grade manuscript covering:
   - Full symplectic definitions, 4-block cyclic/bivariate generator specifications, and explicit verified logical witnesses;
   - Complete formal theorem statements and proof architectures for all three pure-`Init` Lean `4.37.0` non-LC-CSS obstruction libraries (`lean/bivariate-4block/`, `lean/qudit-4block/`, `lean/w7-local-pair/`);
   - Weight-by-weight dual-ISA exact BnB exclusion curves (`C43-A` $D = 5 \dots 12$ `3.46B` nodes, `C56-A` $D = 5 \dots 12$ `2.60B` nodes with full 11-range shard breakdown, `P3W8` `12.90B` nodes, `C121-W7-EVEN` `1.15T` nodes);
   - Full dual-ISA non-CSS $\mathbb{F}_2/\mathbb{F}_3$ BP+OSD-CS-2 code-capacity depolarizing tables (`69/69` exact points, rotated surface calibration, qutrit crossing $p \approx 0.12$–$0.13$) and depth-9 hook-aware phenomenological & SI1000 circuit-level tables (`50/50` dual-ISA common points, explicit single-ISA flags, and `r1` surface-code orientation failure-reversal disclosure).
+
+## `v1.1.1` Reproducibility Fix & Three-Tier Evidence Separation
+
+- **All `9 / 9` Tight Logical Witnesses Bundled & Verified:** Updated `data/qudit4blk_codes.json` (`P3W8=12`, `P5W8=12`, `P3W6=8`, `P5W6=8`) and `data/bivariate_2d_codes.json` (`R256=12`, `T240=11`, `T256=10`) with the exact dual-ISA verified tight witnesses matching `paper/main.pdf`, and upgraded `repro/verify_all.py` to check **every** `w = 6` and `w = 8` code + witness (`9 / 9`).
+- **Complete C++20 Engine Sources Bundled in `SHA256SUMS`:** Added `src/qudit4blk_bnb_isd.cpp`, `src/bivariate_bnb_isd.cpp`, `src/noncss_bposd_codecap.cpp`, and `src/noncss_bposd_circuit.cpp`.
+- **Explicit Three-Tier Separation:**
+  1. **Formally Proved (`lean/`):** Commutation identities and local-Clifford non-CSS obstructions checked in pure-`Init` `Lean 4.37.0` (`leanchecker --fresh`).
+  2. **Computationally Certified (`data/`, `repro/verify_all.py`, `src/*_bnb_isd.cpp`):** Exact $k$, strict non-LC-CSS rigidity, tight logical witnesses (`9/9` checked in `< 1 s`), and dual-ISA exact BnB distance exclusions.
+  3. **Simulated Performance (`src/noncss_bposd_*.cpp`):** Finite-shot code-capacity and depth-9 phenomenological/SI1000 BP+OSD logical error rates with $95\%$ Wilson CIs.

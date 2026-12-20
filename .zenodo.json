@@ -1,6 +1,6 @@
 {
   "title": "Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes: Pure Lean 4 Obstructions, Dual-ISA Exact Distance Certificates, and Code-Capacity / Circuit-Level BP+OSD Decoding",
-  "description": "Version 1.1.0. Full publication-grade manuscript and verified artifacts for prime-qudit (GF(3), GF(5)) and binary 4-block strictly non-LC-CSS qLDPC stabilizer codes. Includes three pure-Init Lean 4.37.0 algebraic obstruction libraries (bivariate-4block, qudit-4block, w7-local-pair), complete dual-ISA exact BnB distance exclusion curves and witnesses (C43-A [[172,43,13]]_3 exact, P3W8 [[140,35,12]]_3 exact, C56-A [[224,56,13..16]]_3, P5W8 [[140,35,10..12]]_5, P3W6/P5W6 d=8 exact, C121-W7-EVEN d>=15, binary controls R256/T240/T256 benchmarked side-by-side against Yu et al. arXiv:2612.29199), and full dual-ISA non-CSS BP+OSD-CS-2 code-capacity and depth-9 phenomenological/SI1000 circuit-level evaluations with explicit single-ISA cap flags and failure-reversal disclosure. Priority is unassessed.",
+  "description": "Version 1.1.1. Reproducibility update bundling all 9/9 exact tight logical witnesses (P3W8=12, P5W8=12, P3W6=8, P5W6=8, R256=12, T240=11, T256=10, C43-A=13, C56-A=16), full 9/9 witness verification in repro/verify_all.py, and all four clean-room C++20 BnB/BP+OSD engine sources in SHA256SUMS. Full publication-grade manuscript and verified artifacts for prime-qudit (GF(3), GF(5)) and binary 4-block strictly non-LC-CSS qLDPC stabilizer codes. Includes three pure-Init Lean 4.37.0 algebraic obstruction libraries (bivariate-4block, qudit-4block, w7-local-pair), complete dual-ISA exact BnB distance exclusion curves and witnesses (C43-A [[172,43,13]]_3 exact, P3W8 [[140,35,12]]_3 exact, C56-A [[224,56,13..16]]_3, P5W8 [[140,35,10..12]]_5, P3W6/P5W6 d=8 exact, C121-W7-EVEN d>=15, binary controls R256/T240/T256 benchmarked side-by-side against Yu et al. arXiv:2612.29199), and full dual-ISA non-CSS BP+OSD-CS-2 code-capacity and depth-9 phenomenological/SI1000 circuit-level evaluations with explicit single-ISA cap flags and failure-reversal disclosure. Priority is unassessed.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -11,7 +11,7 @@
     }
   ],
   "license": "apache-2.0",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "keywords": [
     "quantum error correction",
     "qudit qLDPC",
