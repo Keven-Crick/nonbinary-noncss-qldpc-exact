@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these qudit/binary non-LC-CSS qLDPC codes, verifiers, or Lean 4 modules, please cite them as below."
 type: software
 title: "Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-20
 doi: "10.5281/zenodo.25440583"
 license: Apache-2.0

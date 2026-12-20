@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{AshikhminKnill2001}
 Alexei Ashikhmin and Emanuel Knill.
@@ -6,6 +6,13 @@ Alexei Ashikhmin and Emanuel Knill.
 \newblock {\em IEEE Transactions on Information Theory}, 47(7):3065--3072,
   2001.
 \newblock \url{https://doi.org/10.1109/18.959288}.
+
+\bibitem{Bombin2012depol}
+Hector Bombin, Ruben~S. Andrist, Masayuki Ohzeki, Helmut~G. Katzgraber, and
+  Miguel~A. Martin-Delgado.
+\newblock Strong resilience of topological codes to depolarization.
+\newblock {\em Physical Review X}, 2:021004, 2012.
+\newblock \url{https://arxiv.org/abs/1202.1852}.
 
 \bibitem{Borah2026qudit}
 Shantom~K. Borah, Abhinav Vaishya, V.~Lalitha, and Asit~Kumar Pradhan.
@@ -28,12 +35,25 @@ Keven Crick.
 \newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25428346},
   December 2026.
 
+\bibitem{Crick2026qdistcert}
+Keven Crick.
+\newblock \texttt{qdist-cert}: Standalone replayable exact-distance
+  certificates for odd-prime non-{CSS} stabilizer codes.
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25442509},
+  December 2026.
+
 \bibitem{MouraUllrich2021}
 Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {Lean 4} theorem prover and programming language.
 \newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
   Notes in Computer Science}, pages 625--635. Springer, 2021.
 \newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Gidney2021si1000}
+Craig Gidney, Michael Newman, Austin Fowler, and Michael Broughton.
+\newblock A fault-tolerant honeycomb memory.
+\newblock {\em Quantum}, 5:605, 2021.
+\newblock arXiv:2108.10457v2, \url{https://arxiv.org/abs/2108.10457}.
 
 \bibitem{Halla2026qudit}
 Mourad Halla.
@@ -48,6 +68,12 @@ Avanti Ketkar, Andreas Klappenecker, Santosh Kumar, and Pradeep~Kiran
 \newblock {\em IEEE Transactions on Information Theory}, 52(11):4892--4914,
   2006.
 \newblock \url{https://doi.org/10.1109/TIT.2006.883612}.
+
+\bibitem{Roffe2020bposd}
+Joschka Roffe, David~R. White, Simon Burton, and Earl~T. Campbell.
+\newblock Decoding across the quantum {LDPC} code landscape.
+\newblock {\em Physical Review Research}, 2:043423, 2020.
+\newblock arXiv:2005.07016v2, \url{https://arxiv.org/abs/2005.07016}.
 
 \bibitem{Spencer2025qudit}
 Daniel~J. Spencer, Andrew Tanggara, Tobias Haug, and Derek Khu.

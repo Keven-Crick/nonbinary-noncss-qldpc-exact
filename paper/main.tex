@@ -21,9 +21,9 @@
   linkcolor=NavyAccent,
   citecolor=TealAccent,
   urlcolor=NavyAccent,
-  pdftitle={Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions},
+  pdftitle={Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes: Lean 4 Algebraic Obstructions, Dual-ISA Exact Distance Certificates, and BP+OSD Decoding},
   pdfauthor={Keven Crick},
-  pdfsubject={Qudit qLDPC, Non-LC-CSS, GF(3), GF(5), Exact Branch-and-Bound, Pure-Init Lean 4}
+  pdfsubject={Quantum Error Correction, Nonbinary qLDPC, Non-LC-CSS Stabilizer Codes, Lean 4, Exact Distance Certification, BP+OSD}
 ]{hyperref}
 \emergencystretch=2.6em
 
@@ -35,19 +35,26 @@
 \definecolor{RowShade}{HTML}{F8FAFC}
 
 \titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
-\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3.5pt plus 1pt}
-
+\titleformat{\subsection}{\normalsize\bfseries\color{NavyAccent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt plus 1pt}
 \captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{SlateText}\textit{Prime-Qudit and Binary Strictly Non-LC-CSS qLDPC Codes with Exact Distance Certificates}}
-\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.1.0 --- December 2026}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
 
 \newtcolorbox{epistemicbox}[1]{
   colback=TintAmber,
@@ -59,84 +66,490 @@
 }
 
 \newcommand{\F}{\mathbb{F}}
-\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Dual-ISA Lean]}}
+\newcommand{\Endloc}{\mathrm{End}_{\mathrm{loc}}}
+\newcommand{\qcode}[4]{[[#1,\,#2,\,#3]]_{#4}}
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Pure-Init Lean 4]}}
 \newcommand{\BnbTag}{\textsf{\scriptsize\color{TealAccent}[Dual-ISA Exact BnB]}}
+\newcommand{\DecTag}{\textsf{\scriptsize\color{AmberAccent}[Dual-ISA BP+OSD]}}
 
 \begin{document}
 
 \thispagestyle{plain}
 \begin{center}
-  {\LARGE\bfseries\color{NavyAccent} Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with\\[4pt]
-  Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions}\\[11pt]
+  {\LARGE\bfseries\color{NavyAccent} Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes:\\[4pt]
+  Pure Lean 4 Obstructions, Dual-ISA Exact Distance Certificates,\\[4pt]
+  and Code-Capacity / Circuit-Level BP+OSD Decoding}\\[11pt]
   {\large\bfseries Keven Crick}\\[4pt]
   {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
-  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad $\F_3, \F_5, \F_2$ Symplectic + Pure \texttt{Lean~4.37.0}}
+  {\footnotesize Version \texttt{1.1.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Lean \texttt{4.37.0} (\texttt{Init} only) + C++20}
 \end{center}
 \vspace{6pt}
 
 \begin{abstract}
 \noindent
-Building on the nonbinary stabilizer framework~\cite{AshikhminKnill2001,Ketkar2006}, prior compact qutrit qLDPC certifications~\cite{Crick2026qutritcompact}, and recent binary symplectic group-algebra codes beyond CSS (Yu, Chen, Cao, and Zhang~\cite{Yu2026symplectic}, which cover $q = 2$ only), this release presents prime-qudit ($\F_3, \F_5$) and binary ($\F_2$) strictly non-LC-CSS 4-block quantum LDPC stabilizer codes together with two cleanly separated verification layers: (1)~independent clean-room dual-ISA (\texttt{x86\_64} == \texttt{aarch64}) exhaustive branch-and-bound distance certificates with byte-identical node counts, planted false controls, and verified logical witnesses; and (2)~pure-\texttt{Init} \texttt{Lean~4.37.0} algebraic non-LC-CSS obstruction libraries~\cite{MouraUllrich2021}. On prime qudits (where Yu et al.~\cite{Yu2026symplectic} has no comparator and published qudit qLDPC baselines~\cite{Spencer2025qudit,Halla2026qudit,Borah2026qudit} are CSS), dual-ISA exhaustive exclusion certifies:
-\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
-  \item \textbf{\texttt{C56-A} ($\F_3$, $w = 8$):} $[[224, 56, 13 \le d \le 16]]_3$ ($2.597\text{B}$ $d \le 12$ nodes excluded across both ISAs + verified wt-$16$ logical), giving $42.25 \le k d^2 / n \le 64.00$.
-  \item \textbf{\texttt{C43-A} ($\F_3$, $w = 8$):} Exact $[[172, 43, 13]]_3$ ($3.458\text{B}$ $d \le 12$ nodes excluded with $13/13$ \texttt{x86}=\texttt{arm} exact parity + verified wt-$13$ logical), giving exact $k d^2 / n = 42.25$.
-  \item \textbf{\texttt{P3W8} ($\F_3$, $w = 8$) and \texttt{P5W8} ($\F_5$, $w = 8$):} Exact $[[140, 35, 12]]_3$ ($12.896\text{B}$ $d = 11$ nodes excluded, exact $k d^2 / n = 36.00$) and $[[140, 35, 10 \le d \le 12]]_5$ ($5.447\text{B}$ $d = 9$ nodes excluded, $25.00 \le k d^2 / n \le 36.00$).
-  \item \textbf{\texttt{C121-W7-EVEN} ($\F_3$, $w = 7$):} $[[121, 10, 15 \le d \le 18]]_3$ ($1.148\text{T}$ $d = 14$ nodes excluded, \texttt{x86}=\texttt{arm} $64{,}571{,}991{,}606$ on \texttt{r0 q2}; $18.60 \le k d^2 / n \le 26.78$) plus a $44$-freeze pure-\texttt{Init} Lean singleton-overlap obstruction (\texttt{w7-local-pair}).
-\end{itemize}
-For binary $w = 8$ 2D-torus codes, exact dual-ISA BnB certifies \texttt{R256} $[[256, 65, 12]]_2$ ($36.56$), \texttt{T240} $[[240, 62, 11]]_2$ ($31.26$), and \texttt{T256} $[[256, 66, 10]]_2$ ($25.78$), which are explicitly tabulated side-by-side against Yu et al.~\cite{Yu2026symplectic} ($[[240, 62, 15]]_2$ at $58.12$ and $[[248, 64, 16]]_2$ at $66.06$, plus circuit-level decoding) rather than solely against the $w = 6$ Gross code~\cite{Bravyi2024bivariate}. \textbf{Priority is unassessed.}
+Most sparse quantum low-density parity-check (qLDPC) codes studied for low-overhead fault-tolerant memory are Calderbank--Shor--Steane (CSS) codes, including bivariate bicycle codes over $\F_2$~\cite{Bravyi2024bivariate} and their prime-qudit twisted-torus and lifted-product generalizations~\cite{Spencer2025qudit,Halla2026qudit,Borah2026qudit}. Recent binary symplectic group-algebra constructions by Yu, Chen, Cao, and Zhang~\cite{Yu2026symplectic} demonstrated that moving off the CSS hyperplane at check weight $w = 8$ yields substantially higher encoding efficiency ($k d^2 / n$ up to $66.06$ for $\qcode{248}{64}{16}{2}$ and $58.12$ for $\qcode{240}{62}{15}{2}$) with circuit-level decoding. In this paper we develop and verify a complementary family of \textbf{prime-qudit ($\F_3, \F_5$) and binary 4-block strictly non-LC-CSS stabilizer codes} across three independently audited evidence layers. At layer~1, three self-contained pure-\texttt{Init} \texttt{Lean~4.37.0} libraries~\cite{MouraUllrich2021} (zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{leanchecker -{}-fresh} on both \texttt{x86\_64} and \texttt{aarch64}) formalize balanced 4-block symplectic commutation and three algebraic obstructions proving that no site permutation composed with sitewise symplectic local-Clifford maps sends these stabilizers to a CSS split. Second, clean-room dual-ISA branch-and-bound (BnB) engines with projective canonical root reduction and greedy packing bounds certify exact minimum distances and tight intervals: $\texttt{C43-A} = \qcode{172}{43}{13}{3}$ (exact $d = 13$, $k d^2 / n = 42.25$, $3.46 \times 10^9$ nodes at $d = 12$ with $13/13$ exact \texttt{x86}=\texttt{arm} shard parity), $\texttt{P3W8} = \qcode{140}{35}{12}{3}$ (exact $d = 12$, $36.00$, $1.29 \times 10^{10}$ nodes at $d = 11$), $\texttt{C56-A} = \qcode{224}{56}{13 \le d \le 16}{3}$ ($k d^2 / n \ge 42.25$, $2.60 \times 10^9$ nodes at $d = 12$ with $13/13$ parity; $d = 13$ push explicitly parked), $\texttt{P5W8} = \qcode{140}{35}{10 \le d \le 12}{5}$, exact $\texttt{P3W6} = \qcode{144}{36}{8}{3}$ and $\texttt{P5W6} = \qcode{144}{36}{8}{5}$, $\texttt{C121-W7-EVEN} = \qcode{121}{10}{15 \le d \le 18}{3}$ ($1.15 \times 10^{12}$ nodes at $d = 14$), and binary 2D-torus controls $\texttt{R256} = \qcode{256}{65}{12}{2}$ ($36.56$), $\texttt{T240} = \qcode{240}{62}{11}{2}$ ($31.26$), and $\texttt{T256} = \qcode{256}{66}{10}{2}$ ($25.78$) benchmarked transparently against Yu et al.~\cite{Yu2026symplectic}. Third, a compiled non-CSS $\F_2/\F_3$ damped serial $p^2$-ary belief-propagation plus qudit-level minimum-Pauli-weight ordered-statistics decoder (BP+OSD-CS-2)~\cite{Roffe2020bposd} evaluates both code-capacity depolarizing noise ($69/69$ dual-ISA exact points; qutrit rate-$1/4$ crossing near $p \approx 0.12$--$0.13$, with $\texttt{C56-A}$ and $\texttt{C43-A}$ cutting per-logical-qutrit LER $5.7\times$ and $3.9\times$ below $\texttt{P3W8}$ at $p = 0.06$) and depth-9 hook-aware phenomenological and SI1000-style circuit-level noise~\cite{Gidney2021si1000} ($50/50$ dual-ISA common points, plus full disclosure of $3$ single-ISA cap-truncated points and an $r_1$ surface-code plaquette orientation defect caught and fixed in $r_2$). \textbf{Priority is unassessed} (dated December~20, 2026 comparison).
 \end{abstract}
 
-\begin{epistemicbox}{Prior-Art Framing, Dual-ISA Evidence Boundaries, and Non-Claims}
-\small
+\begin{epistemicbox}{Epistemic Separation of Verification Layers and Strict Scope Boundaries}
+\small\raggedright
 \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
-  \item \textbf{Mandatory Binary $w = 8$ Prior-Art Comparison:} Binary $w = 8$ codes here are \emph{not} parameter-frontier claims and are never benchmarked solely against the 2024 $w = 6$ Gross code ($12.0$)~\cite{Bravyi2024bivariate}. Table~\ref{tab:compare} tabulates Yu et al.~\cite{Yu2026symplectic} ($[[240, 62, 15]]_2$ at $58.12$, strictly dominating \texttt{T240}; $[[248, 64, 16]]_2$ at $66.06$, far above \texttt{R256}, alongside circuit-level decoding simulations) side-by-side. The defensible contributions here are: (a)~exact dual-ISA exhaustive BnB lower-bound certification (beyond ISD upper-bound estimates); (b)~strictly non-LC-CSS prime-qudit ($\F_3, \F_5$) constructions where Yu et al.\ is binary-only; and (c)~pure-\texttt{Init} Lean~4.37.0 algebraic non-LC-CSS obstruction libraries.
-  \item \textbf{Exact Scope and Open Intervals:} For \texttt{C56-A} ($13 \le d \le 16$), \texttt{P5W8} ($10 \le d \le 12$), and \texttt{C121-W7-EVEN} ($15 \le d \le 18$), upper bounds come from verified explicit logical operators and are never claimed as lower bounds. Practical circuit-level decoding is outside this release; no code-table claim is made. Dated December~20, 2026 comparison; \textbf{priority is unassessed}.
+  \item \textbf{Three Strictly Separated Evidence Layers:} (1)~\textbf{Pure-Init Lean 4 \LeanTag{}} certifies finite algebraic commutation identities and local-Clifford non-CSS obstructions (\texttt{lean/bivariate-4block/}, \texttt{lean/qudit-4block/}, \nolinkurl{lean/w7-local-pair/}; zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{leanchecker -{}-fresh} on both \texttt{x86\_64} and \texttt{aarch64}); (2)~\textbf{Clean-Room Exact BnB \BnbTag{}} certifies exact distances and lower bounds with independent code, cross-ISA node-count parity, and planted/tamper controls (relying on the BnB engine's pruning and symmetry reductions; see~\cite{Crick2026qdistcert} for third-party replayable certificates); (3)~\textbf{Non-CSS BP+OSD Simulation \DecTag{}} measures finite-shot logical error rates (with exact $95\%$ Wilson confidence intervals) under code-capacity, phenomenological, and SI1000-style circuit noise.
+  \item \textbf{Mandatory Prior-Art Positioning (Dated 2026-12-20):} Binary $w = 8$ codes are never compared solely against the $w = 6$ Gross Code ($12.0$)~\cite{Bravyi2024bivariate}. Side-by-side comparison with Yu et al.~\cite{Yu2026symplectic} ($\qcode{240}{62}{15}{2}$ at $58.12$, $\qcode{248}{64}{16}{2}$ at $66.06$) shows that our binary controls ($\texttt{T240}$ $31.26$, $\texttt{R256}$ $36.56$) are \textbf{strictly inferior by $k d^2 / n$} to Yu et al.'s binary $w = 8$ constructions. Our contribution centers on prime-qudit ($\F_3, \F_5$) strictly non-LC-CSS constructions (absent from Yu et al.), dual-ISA exact BnB distance certification, pure-\texttt{Init} Lean~4 algebraic obstructions, and non-CSS $\F_3$ BP+OSD decoding measurements.
+  \item \textbf{Explicit Non-Claims:} No circuit-level asymptotic threshold is claimed; SI1000 runs use un-optimized depth-9 schedules at $R = 3$ rounds with cap-truncated points explicitly flagged; $\texttt{C56-A}$ $d = 13$ exclusion is explicitly parked; no \texttt{codetables.de} submission or table-update claim is made; \textbf{priority is unassessed}.
 \end{itemize}
 \end{epistemicbox}
 
-\section{Consolidated Comparison Table (Prime-Qudit Non-LC-CSS \& Binary \texorpdfstring{$w = 8$}{w = 8})}
-\label{sec:compare}
+\section{Introduction and Prior-Art Positioning}
+\label{sec:intro}
+
+Quantum low-density parity-check (qLDPC) codes achieve constant encoding rate $k/n$ and growing minimum distance $d$ using bounded-weight stabilizer generators~\cite{Bravyi2024bivariate}. The vast majority of practical qLDPC constructions impose the Calderbank--Shor--Steane (CSS) restriction, partitioning stabilizer generators into pure-$X$ checks $H_X$ and pure-$Z$ checks $H_Z$ satisfying $H_X H_Z^\top = 0$. While CSS splitting simplifies syndrome extraction and enables independent $X$- and $Z$-sector decoding, it confines stabilizer generators to a proper linear subspace of the full symplectic Pauli space $\F_p^{2n}$.
+
+Two complementary questions arise when moving beyond binary CSS qLDPC codes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Beyond local-Clifford CSS equivalence (non-LC-CSS):} A stabilizer matrix with mixed $X/Y/Z$ entries can still be trivially CSS after applying single-site Clifford rotations $L \in \mathrm{Sp}_2(\F_p)^n$. How can one certify---both algebraically in a proof assistant and computationally for explicit finite instances---that a stabilizer code $S$ is \emph{strictly non-LC-CSS} (no site permutation and no sitewise symplectic transformation sends $S$ to a CSS split)?
+  \item \textbf{Exact distance and practical decoding in prime-qudit ($\F_3, \F_5$) non-LC-CSS families:} Heuristic upper bounds (e.g.\ randomized information-set decoding or Monte Carlo distance estimators) frequently overestimate minimum distance by $20\%$--$50\%$ on structured lifted codes. At $n \in [120, 256]$, can clean-room exact branch-and-bound establish exact distances $d$ (or tight lower bounds) identically across independent CPU architectures (\texttt{x86\_64} and \texttt{aarch64}), and do the resulting prime-qudit non-LC-CSS codes decode reliably under practical $p^2$-ary BP+OSD decoders at both code-capacity and circuit-level noise?
+\end{enumerate}
+
+\subsection{Dated Prior-Art Comparison (Snapshot 2026-12-20)}
+
+Table~\ref{tab:prior-art} places our verified prime-qudit and binary 4-block codes directly beside the relevant 2024--2026 qLDPC literature. The foundational nonbinary stabilizer framework is due to Ashikhmin and Knill~\cite{AshikhminKnill2001} and Ketkar et al.~\cite{Ketkar2006}. For binary CSS codes, Bravyi et al.~\cite{Bravyi2024bivariate} established the $w = 6$ bivariate bicycle Gross Code $\qcode{144}{12}{12}{2}$ ($k d^2 / n = 12.0$). For prime-qudit CSS qLDPC codes, Spencer et al.~\cite{Spencer2025qudit}, Halla~\cite{Halla2026qudit}, and Borah et al.~\cite{Borah2026qudit} developed twisted-torus and quasi-cyclic lifted-product constructions over $\F_3, \F_5, \F_7$ (typically at check weight $w = 6$, with distances reported via MIP or randomized \texttt{QDistRnd} upper bounds). Most directly for weight-$8$ non-CSS binary codes, Yu, Chen, Cao, and Zhang~\cite{Yu2026symplectic} introduced symplectic group-algebra qLDPC codes over $\F_2$ reaching $\qcode{240}{62}{15}{2}$ ($58.12$) and $\qcode{248}{64}{16}{2}$ ($66.06$) together with circuit-level decoding. Our companion release~\cite{Crick2026qutritcompact} studied smaller compact 1-block and 4-block qutrit non-LC-CSS codes ($n = 108 \dots 135$, including $\texttt{C121-W8-ODD}$ with $d \ge 15$); here we report the complete 4-block cyclic and bivariate family ($n = 140 \dots 256$), the tightened $d \ge 15$ bound for $\texttt{C121-W7-EVEN}$, three pure-\texttt{Init} Lean~4 obstruction libraries, and full code-capacity and circuit-level BP+OSD evaluations.
 
 \begin{table}[!htbp]
 \centering
-\caption{Side-by-side comparison of dual-ISA exact-certified prime-qudit ($\F_3, \F_5$) and binary ($\F_2$) strictly non-LC-CSS codes against Yu et al.~\cite{Yu2026symplectic} binary $w = 8$ codes (dated December~20, 2026 snapshot; priority unassessed).}
-\label{tab:compare}
+\caption{Dated 2026-12-20 side-by-side positioning of prime-qudit ($\F_3, \F_5$) and binary ($\F_2$) qLDPC codes against prior art. Binary $w = 8$ controls are tabulated directly beside Yu et al.~\cite{Yu2026symplectic}. Distance status distinguishes exact dual-ISA BnB proofs from certified intervals and heuristic upper bounds. \textbf{Priority is unassessed.}}
+\label{tab:prior-art}
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
-\renewcommand{\arraystretch}{1.14}
-\begin{tabularx}{\textwidth}{@{}lrrrlr>{\raggedright\arraybackslash}X@{}}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llllrr>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Code / Source} & \textbf{$q$} & \textbf{$w$} & \textbf{Parameters $[[n, k, d]]_q$} & \textbf{$k d^2 / n$} & \textbf{Method} & \textbf{Verification / Comparison Notes} \\
+\textbf{Code / Source} & \textbf{Field} & \textbf{Type} & \textbf{$w$} & \textbf{Parameters} & \textbf{$k d^2 / n$} & \textbf{Distance \& Verification Status} \\
 \midrule
-\texttt{C56-A} (this work) & $3$ & $8$ & $[[224, 56, 13 \le d \le 16]]_3$ & $42.25..64.00$ & \BnbTag & $2.597\text{B}$ $d{\le}12$ nodes (\texttt{x86}=\texttt{arm}) + wt-$16$ wit; non-LC-CSS \\
+Gross~\cite{Bravyi2024bivariate} & $\F_2$ & CSS & $6$ & $\qcode{144}{12}{12}{2}$ & $12.00$ & Exact; circuit-level threshold established \\
 \rowcolor{RowShade}
-\texttt{C43-A} (this work) & $3$ & $8$ & $[[172, 43, 13]]_3$ (exact) & $42.25$ & \BnbTag & $3.458\text{B}$ $d{\le}12$ nodes ($13/13$ \texttt{x86}=\texttt{arm}) + wt-$13$ wit \\
-\texttt{P3W8} (this work) & $3$ & $8$ & $[[140, 35, 12]]_3$ (exact) & $36.00$ & \BnbTag & $12.896\text{B}$ $d{=}11$ nodes ($7/7$ \texttt{x86}=\texttt{arm}) + wt-$12$ wit \\
+Yu et al.~\cite{Yu2026symplectic} & $\F_2$ & Non-CSS & $8$ & $\qcode{240}{62}{15}{2}$ & $58.12$ & Prior art (circuit-level decoding) \\
+Yu et al.~\cite{Yu2026symplectic} & $\F_2$ & Non-CSS & $8$ & $\qcode{248}{64}{16}{2}$ & $66.06$ & Prior art (circuit-level decoding) \\
 \rowcolor{RowShade}
-\texttt{P5W8} (this work) & $5$ & $8$ & $[[140, 35, 10 \le d \le 12]]_5$ & $25.00..36.00$ & \BnbTag & $5.447\text{B}$ $d{=}9$ nodes ($6/6$ \texttt{x86}=\texttt{arm}) + wt-$12$ wit \\
-\texttt{C121-W7-EVEN} (this work) & $3$ & $7$ & $[[121, 10, 15 \le d \le 18]]_3$ & $18.60..26.78$ & \BnbTag & $1.148\text{T}$ $d{=}14$ nodes (\texttt{x86}=\texttt{arm} r0 q2) + Lean \texttt{w7-local-pair} \\
+Halla/Spencer~\cite{Halla2026qudit,Spencer2025qudit} & $\F_3,\F_5$ & CSS & $6$ & Twisted-torus & $\le 18$ & QDistRnd / MIP (see~\cite{Halla2026qudit,Spencer2025qudit}) \\
+\texttt{C121-W8-ODD}~\cite{Crick2026qutritcompact} & $\F_3$ & Non-LC-CSS & $8$ & $\qcode{121}{11}{15..21}{3}$ & $\ge 20.45$ & Companion compact family ($1.79 \times 10^{12}$ nodes) \\
 \midrule
-Yu et al.~\cite{Yu2026symplectic} & $2$ & $8$ & $[[248, 64, 16]]_2$ & $66.06$ & Literature & Binary SGA non-CSS; circuit-level decoding in paper \\
 \rowcolor{RowShade}
-Yu et al.~\cite{Yu2026symplectic} & $2$ & $8$ & $[[240, 62, 15]]_2$ & $58.12$ & Literature & Binary SGA non-CSS; strictly dominates \texttt{T240} at $(240,62)$ \\
-\texttt{R256} (this work) & $2$ & $8$ & $[[256, 65, 12]]_2$ (exact) & $36.56$ & \BnbTag & $17.44\text{M}$ $d{\le}11$ nodes (\texttt{x86}=\texttt{arm}) + wt-$12$ wit \\
+\textbf{\texttt{C43-A}} (this work) & $\F_3$ & Non-LC-CSS & $8$ & $\qcode{172}{43}{13}{3}$ & $\mathbf{42.25}$ & \textbf{Exact} dual-ISA BnB ($3.46 \times 10^9$ nodes) + BP+OSD \\
+\textbf{\texttt{C56-A}} (this work) & $\F_3$ & Non-LC-CSS & $8$ & $\qcode{224}{56}{13..16}{3}$ & $\ge \mathbf{42.25}$ & Dual-ISA BnB $d \ge 13$ ($2.60 \times 10^9$ nodes; $d{=}13$ parked) \\
 \rowcolor{RowShade}
-\texttt{T240} (this work) & $2$ & $8$ & $[[240, 62, 11]]_2$ (exact) & $31.26$ & \BnbTag & $4.80\text{M}$ $d{\le}10$ nodes (\texttt{x86}=\texttt{arm}); dominated by Yu $(240,62,15)$ \\
-\texttt{T256} (this work) & $2$ & $8$ & $[[256, 66, 10]]_2$ (exact) & $25.78$ & \BnbTag & $736.7\text{K}$ $d{\le}9$ nodes (\texttt{x86}=\texttt{arm}) + wt-$10$ wit \\
+\textbf{\texttt{P3W8}} (this work) & $\F_3$ & Non-LC-CSS & $8$ & $\qcode{140}{35}{12}{3}$ & $\mathbf{36.00}$ & \textbf{Exact} dual-ISA BnB ($1.29 \times 10^{10}$ nodes) + BP+OSD \\
+\textbf{\texttt{P5W8}} (this work) & $\F_5$ & Non-LC-CSS & $8$ & $\qcode{140}{35}{10..12}{5}$ & $\ge 25.00$ & Dual-ISA BnB $d \ge 10$ + verified wt-12 witness \\
+\rowcolor{RowShade}
+\textbf{\texttt{P3W6} / \texttt{P5W6}} (this work) & $\F_3,\F_5$ & Non-LC-CSS & $6$ & $\qcode{144}{36}{8}{3,5}$ & $16.00$ & \textbf{Exact} dual-ISA BnB (replayable in~\cite{Crick2026qdistcert}) \\
+\textbf{\texttt{C121-W7-EVEN}} (this work) & $\F_3$ & Non-LC-CSS & $7$ & $\qcode{121}{10}{15..18}{3}$ & $\ge 18.60$ & BnB $d \ge 15$ ($1.15 \times 10^{12}$ nodes; ARM root-0 parity) \\
+\midrule
+\rowcolor{RowShade}
+\texttt{R256} (binary control) & $\F_2$ & Non-LC-CSS & $8$ & $\qcode{256}{65}{12}{2}$ & $36.56$ & \textbf{Exact} dual-ISA BnB; below Yu et al.~\cite{Yu2026symplectic} \\
+\texttt{T240} (binary control) & $\F_2$ & Non-LC-CSS & $8$ & $\qcode{240}{62}{11}{2}$ & $31.26$ & \textbf{Exact} dual-ISA BnB; dominated by Yu~\cite{Yu2026symplectic} \\
+\rowcolor{RowShade}
+\texttt{T256} (binary control) & $\F_2$ & Non-LC-CSS & $8$ & $\qcode{256}{66}{10}{2}$ & $25.78$ & \textbf{Exact} dual-ISA BnB; binary control only \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Pure-Init Lean 4.37.0 Non-LC-CSS Algebraic Obstructions}
-\label{sec:lean}
+\section{Mathematical Formulation and Explicit 4-Block Constructions}
+\label{sec:math}
 
-Three self-contained pure-\texttt{Init} \texttt{Lean~4.37.0} libraries~\cite{MouraUllrich2021} accompany the code tables (\texttt{lean/w7-local-pair}, \texttt{lean/qudit-4block}, and \texttt{lean/bivariate-4block}), all passing \texttt{leanchecker -{}-fresh} on both \texttt{x86\_64} and \texttt{aarch64} with standard axioms only:
-\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
-  \item \texttt{w7-local-pair}: $44$ matching full/per-name \texttt{pp.all} freezes (\texttt{bed65b35\ldots}), $4/4$ fresh modules (\texttt{LocalPair}, \texttt{Antipodal}, \texttt{PairExamples}, \texttt{Audit}) per ISA, proving the six-row singleton-overlap non-LC-CSS obstruction for \texttt{C121-W7-EVEN} and normalized $\mathbb{Z}_{13}^2$ without full support elimination (even-translate isotropy remains desk-only; distance $d \ge 15$ comes from clean-room BnB).
-  \item \texttt{qudit-4block} (\texttt{Frames.lean}, \texttt{Stencils.lean}) and \texttt{bivariate-4block} (\texttt{Lift.lean}, \texttt{LocalFrame.lean}, \texttt{Torus.lean}): formalize the local symplectic frame rigidity and 4-block cyclic / 2D-torus stencil non-LC-CSS obstructions.
+Let $p$ be a prime ($p \in \{2, 3, 5\}$) and let $n \ge 1$ be the number of physical $p$-dimensional qudits. Each Pauli operator (modulo global phase) corresponds to a vector $u = (u_X \mid u_Z) \in \F_p^{2n}$, with sitewise label $u_i = (u_{X,i}, u_{Z,i}) \in \F_p^2$ at site $i \in \{0, \dots, n-1\}$.
+
+\begin{definition}[Symplectic Inner Product, Stabilizer Code, and Distance]
+The alternating symplectic form $\langle \cdot, \cdot \rangle_s : \F_p^{2n} \times \F_p^{2n} \to \F_p$ is
+\[
+  \langle u, v \rangle_s \;=\; \sum_{i=0}^{n-1} \bigl( u_{X,i} v_{Z,i} - u_{Z,i} v_{X,i} \bigr) \pmod{p}.
+\]
+A linear subspace $S \subseteq \F_p^{2n}$ of dimension $r = \mathrm{rank}_{\F_p}(H)$ (spanned by rows of a check matrix $H \in \F_p^{m \times 2n}$) defines an $\qcode{n}{k}{d}{p}$ stabilizer code whenever $S$ is \emph{isotropic} ($S \subseteq S^\perp$, i.e.\ $\langle u, v \rangle_s = 0$ for all $u, v \in S$), where $k = n - r$ is the number of encoded logical qudits. The symplectic Hamming weight of $v \in \F_p^{2n}$ is $\mathrm{wt}(v) = |\{i : (v_{X,i}, v_{Z,i}) \neq (0, 0)\}|$, and the minimum distance is
+\[
+  d(S) \;=\; \min\bigl\{ \mathrm{wt}(v) \;:\; v \in S^\perp \setminus S \bigr\}.
+\]
+\end{definition}
+
+\begin{definition}[Local-Clifford CSS Equivalence and Local Endomorphism Algebra]
+A stabilizer code $S \subseteq \F_p^{2n}$ is \emph{CSS} if it splits as a direct sum $S = (S \cap (\F_p^n \times \{0\})) \oplus (S \cap (\{0\} \times \F_p^n))$, equivalently if the $X$-axis projection $(u_X, u_Z) \mapsto (u_X, 0)$ preserves $S$. It is \emph{local-Clifford equivalent to a CSS code} (\emph{LC-CSS}) if there exists a sitewise family of symplectic matrices $L = (L_0, \dots, L_{n-1}) \in \mathrm{Sp}_2(\F_p)^n$ ($\det L_i = 1$) such that $L(S)$ is CSS. The \emph{sitewise local endomorphism algebra} of $S$ is
+\[
+  \Endloc(S) \;=\; \bigl\{ M = (M_0, \dots, M_{n-1}) \in (\F_p^{2 \times 2})^n \;:\; M(S) \subseteq S \bigr\}.
+\]
+\end{definition}
+
+If $S$ is LC-CSS via $L \in \mathrm{Sp}_2(\F_p)^n$, then pulling back the CSS $X$-axis projector $\Pi_X = \mathrm{diag}(1, 0)$ gives a local endomorphism $P_i = L_i^{-1} \Pi_X L_i \in \Endloc(S)$ of rank $1$ (and trace $1$) at every site $i$; for odd prime $p$, pulling back the CSS reflection $R = \mathrm{diag}(1, -1)$ gives a traceless involution $Q_i = L_i^{-1} R L_i \in \Endloc(S)$ with $Q_i^2 = I_2$ and $\mathrm{tr}(Q_i) = 0$. Consequently, whenever $\Endloc(S)$ consists solely of uniform scalar multiples $\lambda I_2$ ($\dim_{\F_p} \Endloc(S) = 1$, or no nonzero traceless local endomorphism exists), $S$ is \textbf{strictly non-LC-CSS}.
+
+\subsection{The 4-Block Cyclic and Bivariate Stencils}
+
+All rate-$1/4$ codes in this work partition $n = 4m$ physical qudits into four blocks $B_0, B_1, B_2, B_3$ indexed by an abelian group $G$ of order $m$ ($G = C_m$ for the prime-qudit family; $G = C_a \times C_b$ for the binary bivariate torus family). Each group element $g \in G$ contributes three independent stabilizer generators ($3m$ rows in total, giving generic rank $r \le 3m$ and nominal rate $k/n \ge 1/4$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Weight-8 prime-qudit 4-block cyclic stencil ($\F_3, \F_5$):} Parameterized by three shift pairs $(0, s_1), (0, s_2), (0, s_3)$ over $G = C_m$, each generator places two non-proportional Pauli labels on each of the four blocks so that every cross-block symplectic lag cancels identically in $\mathbb{Z}$ (proved universally for all primes $p$ and all shifts in \nolinkurl{lean/qudit-4block/Stencils.lean}, Theorem~\ref{thm:lean-qudit}).
+  \item \textbf{Weight-6 prime-qudit 4-block cyclic stencil ($\texttt{P3W6}, \texttt{P5W6}$):} Parameterized by two shifts $(1, 7)$ over $C_{36}$ ($n = 144$, $r = 108$, $k = 36$, uniform row weight $w = 6$).
+  \item \textbf{Weight-8 binary bivariate 2D-torus stencil ($\texttt{R256}, \texttt{T240}, \texttt{T256}$):} Parameterized by three 2D shifts over $G = C_a \times C_b$ with uniform weight $w = 8$ and automatic lag cancellation modulo $2$ (\nolinkurl{lean/bivariate-4block/Lift.lean}, Theorem~\ref{thm:lean-biv}).
 \end{itemize}
 
-{\footnotesize
+Table~\ref{tab:code-specs} lists the exact group parameters, shifts, algebraic rigidity metrics, certified distances, and explicit verified logical witnesses bundled verbatim in \texttt{data/*.json}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete specification of all 4-block prime-qudit and binary stabilizer codes bundled in \texttt{data/}. Every instance is connected and certified strictly non-LC-CSS ($\dim \Endloc(S) = 1$, $\mathrm{trace\_dim} = 0$ where checked over odd primes).}
+\label{tab:code-specs}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lll>{\raggedright\arraybackslash}p{1.9cm}rrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Field} & \textbf{Group $G$} & \textbf{Shifts} & \textbf{$n$} & \textbf{$k$} & \textbf{$w$} & \textbf{$d$} & \textbf{Explicit Verified Logical Witness (from \texttt{data/*.json})} \\
+\midrule
+\textbf{\texttt{C43-A}} & $\F_3$ & $C_{43}$ & (0,34), (0,20), (0,12) & $172$ & $43$ & $8$ & $\mathbf{13}$ & Wt-13: (18,1,0), (21,0,2), (25,2,0), (41,2,0), (52,1,2), (72,0,2), (75,2,2), (79,0,1), (84,2,0), (127,1,2), (138,1,0), (146,2,2), (154,1,0) \\
+\rowcolor{RowShade}
+\textbf{\texttt{C56-A}} & $\F_3$ & $C_{56}$ & (0,44), (0,53), (0,20) & $224$ & $56$ & $8$ & $13..16$ & Wt-16: (1,1,1), (16,1,2), (22,0,1), (35,1,1), (44,0,1), (50,1,2), (57,1,1), (63,0,1), (72,1,0), (85,0,1), (91,1,1), (106,1,0), (113,1,2), (115,1,2), (216,2,2), (218,2,2) \\
+\textbf{\texttt{P3W8}} & $\F_3$ & $C_{35}$ & 4-block $w=8$ & $140$ & $35$ & $8$ & $\mathbf{12}$ & Wt-12 ISD logical (verified dual-ISA in \nolinkurl{data/qudit4blk_codes.json}) \\
+\rowcolor{RowShade}
+\textbf{\texttt{P5W8}} & $\F_5$ & $C_{35}$ & 4-block $w=8$ & $140$ & $35$ & $8$ & $10..12$ & Wt-12 ISD logical (verified dual-ISA in \nolinkurl{data/qudit4blk_codes.json}) \\
+\textbf{\texttt{P3W6}} & $\F_3$ & $C_{36}$ & $(1, 7)$ & $144$ & $36$ & $6$ & $\mathbf{8}$ & Wt-8: (39,1,0), (46,1,0), (49,1,2), (65,1,2), (111,2,0), (121,2,1), (137,2,1), (140,2,0) \\
+\rowcolor{RowShade}
+\textbf{\texttt{P5W6}} & $\F_5$ & $C_{36}$ & $(1, 7)$ & $144$ & $36$ & $6$ & $\mathbf{8}$ & Wt-8: verified dual-ISA in \nolinkurl{data/qudit4blk_codes.json} \\
+\texttt{R256} & $\F_2$ & $C_4 \times C_{16}$ & (0,1), (1,0), (2,3) & $256$ & $65$ & $8$ & $\mathbf{12}$ & Wt-12 ISD logical (verified dual-ISA; author wt-16 in \nolinkurl{bivariate_2d_codes.json}) \\
+\rowcolor{RowShade}
+\texttt{T240} & $\F_2$ & $C_6 \times C_{10}$ & (1,1), (0,1), (2,5) & $240$ & $62$ & $8$ & $\mathbf{11}$ & Wt-11 ISD logical (verified dual-ISA; author wt-20 in \nolinkurl{bivariate_2d_codes.json}) \\
+\texttt{T256} & $\F_2$ & $C_8 \times C_8$ & (1,1), (0,1), (2,5) & $256$ & $66$ & $8$ & $\mathbf{10}$ & Wt-10 ISD logical (verified dual-ISA; author wt-16 in \nolinkurl{bivariate_2d_codes.json}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pure-Init Lean 4.37.0 Algebraic Obstructions}
+\sloppy
+\label{sec:lean}
+
+To eliminate any hidden trust in computer-algebra scripts for commutation and non-LC-CSS rigidity, we formalized all structural theorems in three independent pure-\texttt{Init} \texttt{Lean~4.37.0}~\cite{MouraUllrich2021} packages under \texttt{lean/}, each with a $100\%$-coverage \texttt{Audit.lean}, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only ($\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$), and clean \texttt{leanchecker -{}-fresh} replay on both \texttt{x86\_64} and \texttt{aarch64}.
+
+\begin{theorem}[Binary Bivariate 4-Block Commutation and Local-Frame Obstruction \LeanTag{}]
+\label{thm:lean-biv}
+In \texttt{lean/bivariate-4block/} (\texttt{Lift.lean}, \texttt{LocalFrame.lean}, \texttt{Torus.lean}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Universal balanced lag cancellation:} Every pair of short ($w = 6$) or wide ($w = 8$) 4-block binary stencil rows reduces to an empty odd-lag multiset (\nolinkurl{pair_short}, \nolinkurl{pair_wide}), proving universal symplectic commutation for every group $G$ and every shift vector (\nolinkurl{lift_short}, \nolinkurl{lift_wide}, \nolinkurl{cyclic}), together with an explicit non-vacuity / fault-collapse witness (\nolinkurl{collision_lags}, \nolinkurl{two_fault_collapse}).
+  \item \textbf{Exact classification of binary local symplectic frames:} Precisely six $2 \times 2$ matrices over $\F_2$ preserve the alternating symplectic form (\nolinkurl{exactly_six}, \nolinkurl{local_form}, \nolinkurl{preserves_weight}). A binary stabilizer space $S$ is LC-CSS if and only if it admits a sitewise rank-1 projector family (\nolinkurl{lc_iff_projection}, \nolinkurl{rank_one_iff}, \nolinkurl{projector_trace}), preserved under arbitrary site relabeling (\nolinkurl{relabel_lc}).
+  \item \textbf{Obstruction theorems:} If $\Endloc(S)$ is scalar-only at any site (\texttt{ScalarOnly S}), then $S$ is strictly non-LC-CSS (\nolinkurl{end_obstruction}). Moreover, because $\mathrm{tr}(I_2) = 0$ over $\F_2$ (\nolinkurl{scalar_warning}), every rank-1 projector has trace $1$, yielding an independent trace obstruction (\nolinkurl{trace_obstruction}) that avoids the characteristic-$2$ identity-matrix pitfall.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Odd-Prime ($\F_3, \F_5$) 4-Block Commutation and Traceless-Involution Rigidity \LeanTag{}]
+\label{thm:lean-qudit}
+In \texttt{lean/qudit-4block/} (\texttt{Frames.lean}, \texttt{Stencils.lean}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Odd-prime local-frame rigidity:} Over any odd prime $p$ (instantiated concretely for $p = 3$ and $p = 5$ via \nolinkurl{laws3}, \nolinkurl{laws5}), $1 + 1 \neq 0$ (\nolinkurl{identity_not_traceless}), and pulling back the CSS axis reflection $\mathrm{diag}(1, -1)$ through any local symplectic frame $L \in \mathrm{Sp}_2(\F_p)^n$ yields a traceless involution (\nolinkurl{pull_involution}, \nolinkurl{pull_traceless}) preserving $S$ (\nolinkurl{css_preserves}). Therefore, any code with no nonzero traceless local endomorphism (\texttt{Rigid S}) admits no LC-CSS image (\nolinkurl{no_lc_css}, \nolinkurl{no_lc_css3}, \nolinkurl{no_lc_css5}).
+  \item \textbf{Signed integer stencil cancellation:} Every pair of $w = 6$ or $w = 8$ signed 4-block qudit rows reduces its signed edge-lag multiset to \texttt{[]} over $\mathbb{Z}$ (\nolinkurl{six_balanced}, \nolinkurl{eight_balanced}), proving universal symplectic commutation modulo every prime $p$ (\nolinkurl{universal}, \nolinkurl{six_commutes}, \nolinkurl{eight_commutes}, \nolinkurl{cyclic_commutes}) and characterizing degenerate periodic resonances (\nolinkurl{twin}, \nolinkurl{resonant_zero}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Singleton-Overlap Local-Pair Obstruction for Arbitrary Fields \LeanTag{}]
+\label{thm:lean-localpair}
+In \nolinkurl{lean/w7-local-pair/} (\texttt{LocalPair.lean}, \texttt{Antipodal.lean}, \texttt{PairExamples.lean}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Singleton-overlap local law:} Whenever two stabilizer elements $u, v \in S$ overlap on a single site $q$, isotropy forces their labels at $q$ to be collinear (\nolinkurl{stabilizer_local}), and this local constraint is invariant under all invertible sitewise linear transformations (\nolinkurl{local_image}, \nolinkurl{three_move}).
+  \item \textbf{Three-line non-CSS container obstruction:} Because a CSS split allows at most two non-blank coordinate axes ($X$-only and $Z$-only) at any site (\nolinkurl{same_zero_x}, \nolinkurl{same_zero_z}, \nolinkurl{three_axes_impossible}), any stabilizer code $S$ exhibiting three pairwise non-collinear singleton-overlap labels at a site $q$ (\texttt{Three K S q}) admits neither a CSS split image nor even a larger CSS container code $T \supseteq S$ (\nolinkurl{three_obstruction}, \nolinkurl{no_split_image}, \nolinkurl{no_product_image}, \nolinkurl{no_css_container}).
+  \item \textbf{Antipodal translate corollary:} For cyclic weight-7 antipodal patterns such as \texttt{C121-W7-EVEN}, three explicit translates witness three distinct projective lines at a common site (\nolinkurl{three_translates}, \nolinkurl{translates_no_product}), proving strict non-LC-CSS rigidity without computing $\Endloc(S)$.
+\end{enumerate}
+\end{theorem}
+
+\fussy
+\section{Clean-Room Dual-ISA Exact Distance Certification}
+\label{sec:bnb}
+
+\subsection{Algorithm, Symmetry Reduction, and Packing Bounds}
+
+Heuristic distance estimators (randomized ISD, BP-guided search, or short-timeout MIP) provide valid \emph{upper} bounds $d \le d_{\mathrm{ub}}$ when they emit a verified logical witness $w \in S^\perp \setminus S$, but cannot certify lower bounds $d \ge D + 1$. To prove $d(S) \ge D + 1$, one must exclude every nonzero $v \in S^\perp \setminus S$ of weight $\mathrm{wt}(v) \le D$.
+
+Our clean-room C++20 branch-and-bound engines (\texttt{x86\_64} and \texttt{aarch64}, compiled with \texttt{-std=c++20 -O3}, zero author code reused) implement four interlocking reductions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Direct-indexed projective weight-2 syndrome ball ($d \ge 5$):} For pure codes, verifying that all weight-$\le 2$ Paulis map to distinct nonzero syndromes immediately proves $d \ge 5$ and precomputes exact weight-1/weight-2 completion tables for fast leaves.
+  \item \textbf{Exact group-automorphism and projective root canonicalization:} Because every 4-block code is invariant under $G$-translation across all four blocks simultaneously and under global nonzero scalar multiplication $\alpha \in \F_p^\times$, any minimum-weight logical $v$ can be canonically shifted so its lexicographically earliest active block $b \in \{0, 1, 2, 3\}$ has a nonzero Pauli at group identity $g = 0$ belonging to one of the $(p + 1)$ projective lines in $\mathbb{P}^1(\F_p)$ ($4$ lines over $\F_3$: $(1,0), (0,1), (1,1), (1,2)$; $6$ lines over $\F_5$; $3$ over $\F_2$). Thus the entire search over $n = 4m$ sites partitions cleanly into $4(p+1)$ disjoint canonical roots ($16$ roots over $\F_3$), with block $b$ strictly forbidding support on blocks $< b$.
+  \item \textbf{MRV check branching with greedy packing lower bound:} At every search node, each unsatisfied stabilizer check $h_i$ ($\langle h_i, v_{\mathrm{partial}} \rangle_s \neq 0$) requires at least one unassigned site in $\mathrm{supp}(h_i)$ to receive a nonzero Pauli. Greedily packing vertex-disjoint unsatisfied checks yields a sound lower bound $L_{\mathrm{pack}}$ on the remaining weight needed; nodes with $\mathrm{wt}(v_{\mathrm{partial}}) + L_{\mathrm{pack}} > D$ prune immediately. Otherwise the engine branches on the unsatisfied check with minimum remaining valid assignments (MRV), enforcing sibling blocking so no duplicate support is explored.
+  \item \textbf{Contiguous shard partitioning and in-job controls:} Large weight layers ($d = 11, 12, 14$) partition block-0 projective lines into contiguous top-level branch ranges (e.g.\ $[0, 21)$ and $[21, 42)$ of $42$ branches), checking exact partition completeness, planted-codeword detection (injecting a known logical of weight $\le D$ into a control run and asserting recovery), Golay/QR TRUE controls, LC-CSS FALSE controls, and cross-ISA node-count identity (\texttt{x86\_64} == \texttt{aarch64}).
+\end{enumerate}
+
+\subsection{Exact Exclusion Curves and Dual-ISA Parity Tables}
+
+Table~\ref{tab:c43-c56-curves} presents the complete dual-ISA weight-by-weight exclusion node counts for our two flagship $\F_3$ weight-8 codes, \texttt{C43-A} ($n = 172$, exact $d = 13$) and \texttt{C56-A} ($n = 224$, $13 \le d \le 16$). Every single layer and every single $d = 12$ shard ($13/13$ pairs for \texttt{C43-A}, $13/13$ pairs for \texttt{C56-A}) matched \textbf{to the exact node} across \texttt{x86\_64} and \texttt{aarch64}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact dual-ISA (\texttt{x86\_64} == \texttt{aarch64}) BnB exclusion node counts across weights $D = 5 \dots 12$ for \texttt{C43-A} ($\qcode{172}{43}{13}{3}$, exact $d = 13$) and \texttt{C56-A} ($\qcode{224}{56}{13..16}{3}$, $d \ge 13$). Growth ratios show the per-weight branching factor.}
+\label{tab:c43-c56-curves}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{Excluded Weight $D$} & \textbf{\texttt{C43-A} Nodes (\texttt{x86}=\texttt{arm})} & \textbf{Growth} & \textbf{\texttt{C56-A} Nodes (\texttt{x86}=\texttt{arm})} & \textbf{Growth} & \textbf{Verdict} \\
+\midrule
+$D = 5$ & $3{,}334$ & --- & $3{,}198$ & --- & Excluded \\
+\rowcolor{RowShade}
+$D = 6$ & $21{,}471$ & $6.44\times$ & $20{,}077$ & $6.28\times$ & Excluded \\
+$D = 7$ & $128{,}325$ & $5.98\times$ & $119{,}185$ & $5.94\times$ & Excluded \\
+\rowcolor{RowShade}
+$D = 8$ & $978{,}218$ & $7.62\times$ & $904{,}584$ & $7.59\times$ & Excluded \\
+$D = 9$ & $7{,}386{,}290$ & $7.55\times$ & $6{,}532{,}004$ & $7.22\times$ & Excluded \\
+\rowcolor{RowShade}
+$D = 10$ & $54{,}657{,}441$ & $7.40\times$ & $46{,}292{,}452$ & $7.09\times$ & Excluded \\
+$D = 11$ & $422{,}363{,}870$ & $7.73\times$ & $338{,}315{,}644$ & $7.31\times$ & Excluded \\
+\rowcolor{RowShade}
+$D = 12$ & $\mathbf{3{,}458{,}211{,}681}$ & $8.19\times$ & $\mathbf{2{,}597{,}080{,}383}$ & $7.68\times$ & \textbf{Excluded ($d \ge 13$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:c56-shards} details the exact $11$-range shard decomposition of the \texttt{C56-A} $D = 12$ exclusion ($2.7535$ CPU-h total across Stage~2, $13/13$ exact \texttt{x86}=\texttt{arm} pairs). Because the observed growth factor at $D = 12$ is $7.68\times$, pushing \texttt{C56-A} to $D = 13$ would require an estimated $\sim 2.0 \times 10^{10}$ nodes ($\sim 17.7$ CPU-h), which was explicitly parked under our compute-efficiency policy after certifying $d \ge 13$ and tightening the verified witness upper bound to $d \le 16$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete $11$-range shard decomposition of the \texttt{C56-A} $D = 12$ exclusion ($2{,}597{,}080{,}383$ nodes total), illustrating exact \texttt{x86\_64} == \texttt{aarch64} node-count identity and rapid block-order decay ($b_0 \gg b_1 \gg b_2 \gg b_3$).}
+\label{tab:c56-shards}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Shard Range} & \textbf{Scope} & \textbf{Exact Nodes (\texttt{x86}=\texttt{arm})} & \textbf{\texttt{x86\_64} Wall (s)} & \textbf{\texttt{aarch64} Wall (s)} \\
+\midrule
+\texttt{b0\_l0\_h0} & Block 0, line 0, branches $[0, 21)/42$ & $433{,}302{,}634$ & $1{,}257.85$ & $482.33$ \\
+\rowcolor{RowShade}
+\texttt{b0\_l0\_h1} & Block 0, line 0, branches $[21, 42)/42$ & $277{,}516{,}731$ & $581.23$ & $265.56$ \\
+\texttt{b0\_l1\_h0} & Block 0, line 1, branches $[0, 21)/42$ & $467{,}886{,}992$ & $932.14$ & $425.26$ \\
+\rowcolor{RowShade}
+\texttt{b0\_l1\_h1} & Block 0, line 1, branches $[21, 42)/42$ & $196{,}311{,}844$ & $627.71$ & $194.86$ \\
+\texttt{b0\_l2\_h0} & Block 0, line 2, branches $[0, 21)/42$ & $412{,}348{,}050$ & $1{,}160.46$ & $391.65$ \\
+\rowcolor{RowShade}
+\texttt{b0\_l2\_h1} & Block 0, line 2, branches $[21, 42)/42$ & $189{,}936{,}019$ & $422.37$ & $202.31$ \\
+\texttt{b0\_l3\_h0} & Block 0, line 3, branches $[0, 21)/42$ & $391{,}053{,}240$ & $788.17$ & $373.69$ \\
+\rowcolor{RowShade}
+\texttt{b0\_l3\_h1} & Block 0, line 3, branches $[21, 42)/42$ & $148{,}624{,}560$ & $336.84$ & $156.23$ \\
+\texttt{d12\_b1} & Block 1 (all 4 lines) & $78{,}579{,}671$ & $129.31$ & $76.39$ \\
+\rowcolor{RowShade}
+\texttt{d12\_b2} & Block 2 (all 4 lines) & $1{,}520{,}608$ & $11.60$ & $5.99$ \\
+\texttt{d12\_b3} & Block 3 (all 4 lines) & $34$ & $10.05$ & $6.47$ \\
+\midrule
+\textbf{Total $D = 12$} & \textbf{All 4 blocks, 16 roots} & $\mathbf{2{,}597{,}080{,}383}$ & $\mathbf{6{,}257.73}$ & $\mathbf{2{,}580.74}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Additional Certified Distances.}
+Using the same clean-room verification pipeline:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{\texttt{P3W8} $= \qcode{140}{35}{12}{3}$ (exact):} Excluded $D \le 10$ ($1{,}121{,}291{,}098$ nodes at $D = 10$, dual-ISA) and $D = 11$ ($12{,}895{,}858{,}313$ nodes across blocks $1$--$3$ dual-ISA + $12$ block-0 shards covering all $42/42$ branches per line with $4$ ARM parity shards; $7/7$ exact \texttt{x86}=\texttt{arm} pairs, $6.53$ CPU-h), matching the verified weight-12 witness ($k d^2 / n = 36.00$).
+  \item \textbf{\texttt{P5W8} $= \qcode{140}{35}{10 \le d \le 12}{5}$:} Excluded $D \le 8$ ($253{,}847{,}355$ nodes, dual-ISA) and $D = 9$ dual-ISA, paired with a verified weight-12 witness ($k d^2 / n \in [25.00, 36.00]$).
+  \item \textbf{\texttt{P3W6} $= \qcode{144}{36}{8}{3}$ and \texttt{P5W6} $= \qcode{144}{36}{8}{5}$ (exact):} Both certified exact $d = 8$ ($k d^2 / n = 16.00$) dual-ISA; \texttt{P3W6} additionally ships a third-party replayable Merkle-committed certificate verified by a hash-disjoint checker in~\cite{Crick2026qdistcert}.
+  \item \textbf{\texttt{C121-W7-EVEN} $= \qcode{121}{10}{15 \le d \le 18}{3}$:} Excluded all weights $D \le 14$ across all $4$ canonical roots ($16$ \texttt{x86\_64} shards covering $30/30$ branches per root; $1{,}148{,}200{,}436{,}336$ total nodes: root~0 $300{,}129{,}555{,}577$, root~1 $262{,}897{,}463{,}139$, root~2 $314{,}465{,}278{,}413$, root~3 $270{,}708{,}139{,}207$, with ARM exact parity on root~0 quarter~2), tightening the lower bound from $d \ge 14$~\cite{Crick2026qutritcompact} to $d \ge 15$ ($k d^2 / n \ge 18.60$).
+  \item \textbf{Binary 2D-torus controls:} \texttt{R256} $= \qcode{256}{65}{12}{2}$ ($17{,}436{,}838$ nodes at $D = 11$, exact $36.56$), \texttt{T240} $= \qcode{240}{62}{11}{2}$ (exact $31.26$, strictly dominated by Yu et al.'s $\qcode{240}{62}{15}{2}$~\cite{Yu2026symplectic}), and \texttt{T256} $= \qcode{256}{66}{10}{2}$ (exact $25.78$), all byte-identical across \texttt{x86\_64} and \texttt{aarch64}.
+\end{itemize}
+
+\section{Code-Capacity Depolarizing Decoding (Non-CSS BP+OSD-CS-2)}
+\label{sec:stage4a}
+
+Exact distance alone does not establish practical decodability, especially for non-CSS stabilizer codes over $\F_3$ where $X$- and $Z$-errors are strongly coupled inside every check. We implemented a standalone C++20 non-CSS $\F_2/\F_3$ decoder (\texttt{-O3 -ffp-contract=off}) combining:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Damped serial (layered check-node) $p^2$-ary sum-product BP ($\mathrm{damp} = 0.25$, $\mathrm{max\_iter} = 50$):} Each check updates via exact $\F_p$ cyclic convolution with division-free prefix/suffix products and immediately propagates updated marginals to incident variable nodes (eliminating the iteration-1 parallel-flooding overshoot observed on \texttt{Steane7} in our initial prototype).
+  \item \textbf{Qudit-level minimum-Pauli-weight OSD-0 and OSD-CS-2 ($\mathrm{osd\_l1\_q} = 30$, $\mathrm{osd\_l2\_q} = 8$):} Columns are ordered by integer-quantized BP error posterior; free columns are grouped per qudit so single-qudit sweeps test all $p^2 - 1$ non-identity Paulis on the top $30$ free qudits and pair sweeps test all $(p^2 - 1)^2$ pairs on the top $8$, minimizing $(\text{Pauli weight}, \text{quantized BP NLL})$ (exact symmetric-depolarizing MAP cost; cf.~\cite{Roffe2020bposd}).
+  \item \textbf{Trapping-set OSD trigger (\texttt{!conv || iters >= 8}):} Pure BP is logged separately; OSD-0 and OSD-CS-2 run whenever BP fails to converge or needs $\ge 8$ iterations, retaining any strictly lower-cost valid recovery and asserting zero syndrome mismatches on every shot.
+\end{enumerate}
+
+We report both \textbf{block LER} $p_L$ (probability of any logical error across all $k$ logical qudits, with exact $95\%$ Wilson confidence intervals) and \textbf{per-logical normalized rate} $p_{L,\mathrm{per\text{-}k}} = 1 - (1 - p_L)^{1/k}$. All $69 / 69$ `(code, p)` points matched bit-for-bit between \texttt{x86\_64} and \texttt{aarch64}, and all unit controls passed $100\%$ (\texttt{Steane7} $0/21$ wt-1, \texttt{Golay11\_GF3} $0/88$ wt-1 and $0/500$ wt-2, and $0/200$ wt-2 and wt-3 errors plus $1/1$ injected logical detection on every evaluated code).
+
+\subsection{Rotated Surface-Code Calibration}
+
+Table~\ref{tab:s4a-surf} verifies our decoder on rotated binary surface codes ($d = 3, 5, 7$; $N = 10{,}000$ shots/point). Subthreshold ordering $d{=}7 < d{=}5 < d{=}3$ holds cleanly through $p = 0.16$ and reverses at $p = 0.18$, placing the crossing in $p \in [0.16, 0.18]$---consistent with comparable code-capacity depolarizing quaternary BP+OSD surface-code literature (optimal MLD threshold $18.9\%$~\cite{Bombin2012depol}; BP+OSD baselines in~\cite{Roffe2020bposd}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Code-capacity depolarizing calibration on rotated binary surface codes ($N = 10{,}000$ shots/pt, exact \texttt{x86}=\texttt{arm} parity). Crossing lies cleanly in $p_{\mathrm{dep}} \in [0.16, 0.18]$.}
+\label{tab:s4a-surf}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rllll@{}}
+\toprule
+$p_{\mathrm{dep}}$ & \texttt{Surf3} ($\qcode{9}{1}{3}{2}$) $[95\%\text{ CI}]$ & \texttt{Surf5} ($\qcode{25}{1}{5}{2}$) $[95\%\text{ CI}]$ & \texttt{Surf7} ($\qcode{49}{1}{7}{2}$) $[95\%\text{ CI}]$ & Ordering \\
+\midrule
+$0.02$ & $0.00480\ [0.00362, 0.00636]$ & $0.00090\ [0.00047, 0.00171]$ & $0.00020\ [0.00005, 0.00073]$ & $d7 < d5 < d3$ \\
+\rowcolor{RowShade}
+$0.05$ & $0.03070\ [0.02750, 0.03427]$ & $0.00990\ [0.00814, 0.01204]$ & $0.00260\ [0.00177, 0.00381]$ & $d7 < d5 < d3$ \\
+$0.10$ & $0.10150\ [0.09573, 0.10757]$ & $0.06990\ [0.06507, 0.07506]$ & $0.04630\ [0.04235, 0.05060]$ & $d7 < d5 < d3$ \\
+\rowcolor{RowShade}
+$0.14$ & $0.17630\ [0.16896, 0.18389]$ & $0.15420\ [0.14725, 0.16141]$ & $0.13160\ [0.12512, 0.13837]$ & $d7 < d5 < d3$ \\
+$0.16$ & $0.21950\ [0.21150, 0.22772]$ & $0.20980\ [0.20193, 0.21789]$ & $0.19900\ [0.19129, 0.20694]$ & $d7 < d5 < d3$ \\
+\rowcolor{RowShade}
+$0.18$ & $0.24990\ [0.24151, 0.25848]$ & $0.25870\ [0.25021, 0.26737]$ & $0.26280\ [0.25427, 0.27152]$ & $\mathbf{d3 < d5 < d7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Binary and Prime-Qutrit Code-Capacity Performance}
+
+Tables~\ref{tab:s4a-bin} and~\ref{tab:s4a-qutrit} report dual-ISA exact code-capacity curves for binary (\texttt{R256}, \texttt{T240}) and qutrit (\texttt{P3W8}, \texttt{C43-A}, \texttt{C56-A}) weight-8 non-LC-CSS families. On binary controls at $p = 0.05$, \texttt{R256} ($d = 12$) achieves $2.14\times$ lower block LER ($2.26\times$ lower per-logical-qubit rate) than \texttt{T240} ($d = 11$) with non-overlapping $95\%$ Wilson CIs, crossing near $p \approx 0.09$--$0.10$ (binary rate-$1/4$ hashing bound $\approx 11.6\%$). On the constant-rate-$1/4$ qutrit family, a clean block-LER crossing occurs at $p \approx 0.12$--$0.13$ (qutrit rate-$1/4$ hashing bound $\approx 16.9\%$); below threshold ($p = 0.06 \dots 0.10$), $\texttt{C56-A} < \texttt{C43-A} < \texttt{P3W8}$ monotonically in both block and per-logical-qutrit LER. At $p = 0.06$, \texttt{C43-A} reduces per-logical-qutrit LER $3.9\times$ below \texttt{P3W8} ($2.33 \times 10^{-5}$ vs.\ $9.16 \times 10^{-5}$) and \texttt{C56-A} reduces it $5.7\times$ ($1.61 \times 10^{-5}$, non-overlapping $95\%$ Wilson CIs). \emph{Note:} Code-capacity curves are never directly compared to circuit-level curves such as those in Yu et al.~\cite{Yu2026symplectic}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Code-capacity depolarizing curves for binary $w = 8$ non-LC-CSS controls (\texttt{R256} vs.\ \texttt{T240}; exact \texttt{x86}=\texttt{arm} parity). Not comparable to circuit-level curves in~\cite{Yu2026symplectic}.}
+\label{tab:s4a-bin}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$p_{\mathrm{dep}}$ ($N$) & \texttt{R256} $\qcode{256}{65}{12}{2}$ Block $[95\%\text{ CI}]$ ($p_{L,\mathrm{per\text{-}k}}$) & \texttt{T240} $\qcode{240}{62}{11}{2}$ Block $[95\%\text{ CI}]$ ($p_{L,\mathrm{per\text{-}k}}$) \\
+\midrule
+$0.01$ ($10\text{k}$) & $0.00000\ [0.00000, 0.00038]$ ($< 6.0\times 10^{-6}$) & $0.00000\ [0.00000, 0.00038]$ ($< 6.0\times 10^{-6}$) \\
+\rowcolor{RowShade}
+$0.03$ ($10\text{k}$) & $0.00050\ [0.00021, 0.00117]$ ($7.7\times 10^{-6}$) & $0.00060\ [0.00028, 0.00131]$ ($9.7\times 10^{-6}$) \\
+$0.04$ ($4\text{k}$) & $0.00225\ [0.00118, 0.00427]$ ($3.5\times 10^{-5}$) & $0.00225\ [0.00118, 0.00427]$ ($3.6\times 10^{-5}$) \\
+\rowcolor{RowShade}
+$0.05$ ($4\text{k}$) & $\mathbf{0.00875\ [0.00630, 0.01214]}$ ($1.35\times 10^{-4}$) & $0.01875\ [0.01498, 0.02344]$ ($3.05\times 10^{-4}$) \\
+$0.06$ ($4\text{k}$) & $0.04000\ [0.03436, 0.04653]$ ($6.28\times 10^{-4}$) & $0.04850\ [0.04227, 0.05560]$ ($8.02\times 10^{-4}$) \\
+\rowcolor{RowShade}
+$0.08$ ($4\text{k}$) & $0.25625\ [0.24296, 0.27001]$ ($4.54\times 10^{-3}$) & $0.26950\ [0.25598, 0.28347]$ ($5.05\times 10^{-3}$) \\
+$0.10$ ($4\text{k}$) & $0.63375\ [0.61870, 0.64855]$ ($1.53\times 10^{-2}$) & $0.62950\ [0.61442, 0.64434]$ ($1.59\times 10^{-2}$) \\
+\rowcolor{RowShade}
+$0.12$ ($4\text{k}$) & $0.90100\ [0.89136, 0.90987]$ ($3.50\times 10^{-2}$) & $0.88700\ [0.87682, 0.89644]$ ($3.46\times 10^{-2}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Code-capacity qutrit depolarizing curves for the constant-rate-$1/4$ $\F_3$ $w = 8$ non-LC-CSS family (\texttt{P3W8}, \texttt{C43-A}, \texttt{C56-A}; exact \texttt{x86}=\texttt{arm} parity). Below the crossing near $p \approx 0.12$--$0.13$, $\texttt{C56-A} < \texttt{C43-A} < \texttt{P3W8}$ monotonically in both block and per-logical-qutrit LER.}
+\label{tab:s4a-qutrit}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+$p_{\mathrm{dep}}$ ($N$) & \texttt{P3W8} $\qcode{140}{35}{12}{3}$ & \texttt{C43-A} $\qcode{172}{43}{13}{3}$ & \texttt{C56-A} $\qcode{224}{56}{13..16}{3}$ \\
+\midrule
+$0.04$ ($10\text{k}$) & $0.00010\ [0.00002,0.00057]$ ($2.9\times 10^{-6}$) & $0.00020\ [0.00005,0.00073]$ ($4.7\times 10^{-6}$) & $0.00000\ [0.00000,0.00038]$ ($<6.9\times 10^{-6}$) \\
+\rowcolor{RowShade}
+$0.06$ ($10\text{k}$) & $0.00320\ [0.00227,0.00451]$ ($9.16\times 10^{-5}$) & $\mathbf{0.00100\ [0.00054,0.00184]}$ ($2.33\times 10^{-5}$) & $\mathbf{0.00090\ [0.00047,0.00171]}$ ($1.61\times 10^{-5}$) \\
+$0.08$ ($4\text{k}$) & $0.03200\ [0.02698,0.03792]$ ($9.29\times 10^{-4}$) & $0.02325\ [0.01902,0.02840]$ ($5.47\times 10^{-4}$) & $\mathbf{0.01500\ [0.01167,0.01926]}$ ($2.70\times 10^{-4}$) \\
+\rowcolor{RowShade}
+$0.10$ ($4\text{k}$) & $0.15150\ [0.14072,0.16294]$ ($4.68\times 10^{-3}$) & $0.12575\ [0.11583,0.13639]$ ($3.12\times 10^{-3}$) & $\mathbf{0.10025\ [0.09132,0.10994]}$ ($1.89\times 10^{-3}$) \\
+$0.12$ ($4\text{k}$) & $0.36250\ [0.34774,0.37752]$ ($1.28\times 10^{-2}$) & $0.36525\ [0.35046,0.38029]$ ($1.05\times 10^{-2}$) & $0.35450\ [0.33982,0.36946]$ ($7.79\times 10^{-3}$) \\
+\rowcolor{RowShade}
+$0.14$ ($4\text{k}$) & $0.61400\ [0.59881,0.62897]$ ($2.68\times 10^{-2}$) & $0.64800\ [0.63306,0.66265]$ ($2.40\times 10^{-2}$) & $0.67900\ [0.66437,0.69329]$ ($2.01\times 10^{-2}$) \\
+$0.16$ ($4\text{k}$) & $0.83275\ [0.82087,0.84399]$ ($4.98\times 10^{-2}$) & $0.86700\ [0.85612,0.87717]$ ($4.58\times 10^{-2}$) & $0.90300\ [0.89344,0.91179]$ ($4.08\times 10^{-2}$) \\
+\rowcolor{RowShade}
+$0.18$ ($4\text{k}$) & $0.94150\ [0.93379,0.94836]$ ($7.79\times 10^{-2}$) & $0.96300\ [0.95669,0.96842]$ ($7.38\times 10^{-2}$) & $0.97800\ [0.97297,0.98211]$ ($6.59\times 10^{-2}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hook-Aware Circuit-Level Evaluation (Phenomenological and SI1000)}
+\label{sec:stage4b}
+
+To test whether depth-9 non-CSS $\F_2$ and $\F_3$ extraction schedules remain practically decodable when ancilla faults propagate as multi-qudit hook errors, we constructed an exact forward-propagation detector-error-model (DEM) simulator over $R$ noisy measurement rounds followed by ideal final stabilizer readout under two noise models:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Phenomenological (\texttt{phenom}):} Per-round data depolarizing $p_{\mathrm{phys}}$ (uniform over $p^2 - 1$ Paulis) plus measurement flip $p_{\mathrm{phys}}$ (uniform over $p - 1$).
+  \item \textbf{SI1000-style circuit-level (\texttt{si1000})~\cite{Gidney2021si1000}:} Two-qudit controlled-Pauli gate depolarizing $p_{\mathrm{phys}}$ (uniform over $p^4 - 1$ two-qudit Paulis, with exact forward propagation of ancilla $X_a$ hook errors onto all subsequent gates of the same check), per-step data idle depolarizing $0.1\,p_{\mathrm{phys}}$, ancilla reset error $2\,p_{\mathrm{phys}}$, and measurement flip $5\,p_{\mathrm{phys}}$.
+\end{itemize}
+For small DEMs ($n_{\mathrm{vars}} \le 4{,}000$), the decoder uses \texttt{serial\_layered} damped BP ($\mathrm{damp} = 0.25, \mathrm{max\_iter} = 50$); for large SI1000 DEMs (\texttt{R256}: $34{,}752$ vars; \texttt{P3W8}: $65{,}450$ vars; \texttt{C43-A}: $80{,}410$ vars), it uses \texttt{two\_pass\_damped} BP followed by truncated-column sparse-pivot OSD-0/CS-2 ($\mathrm{osd\_l1} = 24, \mathrm{osd\_l2} = 8$, triggered on \texttt{!conv || iters >= 8}).
+
+\paragraph{Methodological Disclosure: Calibration Defect Caught and Fixed Before Full Runs.}
+In our initial circuit-level smoke run ($r_1$), the rotated surface-code calibration control \texttt{Surf3} failed under \texttt{si1000} ($18$ undetected weight-2 fault pairs, $5$ mis-decoded single faults), exposing an orientation bug in \texttt{build\_surface\_schedule} that aligned horizontal $X$-hooks with horizontal logical $L_X$ and vertical $Z$-hooks with vertical $L_Z$ (collapsing \texttt{Surf3} $d_{\mathrm{circ}}: 3 \to 2$ and \texttt{Surf5} $d_{\mathrm{circ}}: 5 \to 3$). Swapping bulk $X$ plaquettes to N-order $\{0, 2, 1, 3\}$ and bulk $Z$ plaquettes to Z-order $\{0, 1, 2, 3\}$ with matched boundary steps restored exact $d_{\mathrm{circ}}(\texttt{Surf3}) = 3$ and $d_{\mathrm{circ}}(\texttt{Surf5}) = 5$ (proved by exact meet-in-the-middle weight-$\le 4$ enumeration under both \texttt{phenom} and \texttt{si1000} on both ISAs in $r_2$). For \texttt{R256}, \texttt{P3W8}, and \texttt{C43-A}, exact low-weight enumeration certified zero undetected weight-1 or weight-2 DEM faults ($d_{\mathrm{circ}} \ge 3$) and zero schedule clashes at depth $9$.
+
+\subsection{Phenomenological and SI1000 Results}
+
+Tables~\ref{tab:s4b-phenom} and~\ref{tab:s4b-si1000} report all $18/18$ dual-ISA exact phenomenological points ($R = 3$, $N = 1{,}500$/pt) and all $13$ SI1000 points ($R = 3$), explicitly flagging the $3$ ARM-only cap-truncated points and the $N = 750$/pt surgical subthreshold top-up for \texttt{C43-A}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Phenomenological circuit-level decoding ($R = 3$ rounds, $N = 1{,}500$ shots/pt, \texttt{serial\_layered} BP+OSD-2; all $18 / 18$ points exact \texttt{x86}=\texttt{arm}). Shown as failure count, block LER $[95\%\text{ Wilson CI}]$, and per-round per-logical rate $1 - (1 - p_L)^{1/(Rk)}$.}
+\label{tab:s4b-phenom}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Grid Point} & \texttt{R256} ($k = 65$, $p = 0.003 \dots 0.025$) & \texttt{P3W8} ($k = 35$, $p = 0.005 \dots 0.035$) & \texttt{C43-A} ($k = 43$, $p = 0.005 \dots 0.035$) \\
+\midrule
+Pt 1 ($0.003 / 0.005$) & $0$ ($0.00000$, $0$) & $0$ ($0.00000$, $0$) & $0$ ($0.00000$, $0$) \\
+\rowcolor{RowShade}
+Pt 2 ($0.006 / 0.010$) & $0$ ($0.00000$, $0$) & $2$ ($0.00133$, $1.27\times 10^{-5}$) & $2$ ($0.00133$, $1.03\times 10^{-5}$) \\
+Pt 3 ($0.010 / 0.015$) & $0$ ($0.00000$, $0$) & $4$ ($0.00267$, $2.54\times 10^{-5}$) & $1$ ($0.00067$, $5.17\times 10^{-6}$) \\
+\rowcolor{RowShade}
+Pt 4 ($0.015 / 0.020$) & $3$ ($0.00200$, $1.03\times 10^{-5}$) & $5$ ($0.00333$, $3.18\times 10^{-5}$) & $7$ ($0.00467$, $3.63\times 10^{-5}$) \\
+Pt 5 ($0.020 / 0.025$) & $7$ ($0.00467$, $2.40\times 10^{-5}$) & $2$ ($0.00133$, $1.27\times 10^{-5}$) & $9$ ($0.00600$, $4.67\times 10^{-5}$) \\
+\rowcolor{RowShade}
+Pt 6 ($0.025 / 0.035$) & $19$ ($0.01267$, $6.54\times 10^{-5}$) & $18$ ($0.01200$, $1.15\times 10^{-4}$) & $18$ ($0.01200$, $9.36\times 10^{-5}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{SI1000-style circuit-level decoding ($R = 3$ rounds, depth-9 un-optimized schedules, \texttt{two\_pass\_damped} BP + truncated-column OSD-0/2). Single-ISA cap-truncated rows (\texttt{ARM-ONLY}) and the $N = 750$/pt \texttt{C43-A} top-up are flagged explicitly. OSD recovers $92\%$--$100\%$ of BP-only failures at $p_{\mathrm{phys}} \le 0.003$.}
+\label{tab:s4b-si1000}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrllrrrr@{}}
+\toprule
+\textbf{Code ($k, N$)} & $p_{\mathrm{phys}}$ & \textbf{Parity} & \textbf{BP Err} & \textbf{OSD-2 Err} & \textbf{Block LER $[95\%\text{ CI}]$} & \textbf{Per-Rd Per-$k$} \\
+\midrule
+\texttt{R256} ($65, 1500$) & $0.0005$ & \texttt{DUAL-ISA} & $23$ & $0$ & $0.00000\ [0.00000, 0.00255]$ & $0.00\times 10^{0}$ \\
+\rowcolor{RowShade}
+\texttt{R256} ($65, 1500$) & $0.0010$ & \texttt{DUAL-ISA} & $44$ & $1$ & $0.00067\ [0.00012, 0.00377]$ & $3.42\times 10^{-6}$ \\
+\texttt{R256} ($65, 1500$) & $0.0020$ & \texttt{DUAL-ISA} & $93$ & $6$ & $0.00400\ [0.00183, 0.00870]$ & $2.06\times 10^{-5}$ \\
+\rowcolor{RowShade}
+\texttt{R256} ($65, 1500$) & $0.0030$ & \texttt{DUAL-ISA} & $256$ & $20$ & $0.01333\ [0.00865, 0.02051]$ & $6.88\times 10^{-5}$ \\
+\texttt{R256} ($65, 1500$) & $0.0040$ & \textbf{\texttt{ARM-ONLY}} & $484$ & $75$ & $0.05000\ [0.04007, 0.06222]$ & $2.63\times 10^{-4}$ \\
+\midrule
+\rowcolor{RowShade}
+\texttt{P3W8} ($35, 1500$) & $0.0010$ & \texttt{DUAL-ISA} & $17$ & $0$ & $0.00000\ [0.00000, 0.00255]$ & $0.00\times 10^{0}$ \\
+\texttt{P3W8} ($35, 1500$) & $0.0020$ & \texttt{DUAL-ISA} & $165$ & $0$ & $0.00000\ [0.00000, 0.00255]$ & $0.00\times 10^{0}$ \\
+\rowcolor{RowShade}
+\texttt{P3W8} ($35, 1500$) & $0.0030$ & \texttt{DUAL-ISA} & $243$ & $2$ & $0.00133\ [0.00037, 0.00485]$ & $1.27\times 10^{-5}$ \\
+\texttt{P3W8} ($35, 1500$) & $0.0040$ & \textbf{\texttt{ARM-ONLY}} & $314$ & $16$ & $0.01067\ [0.00658, 0.01726]$ & $1.02\times 10^{-4}$ \\
+\rowcolor{RowShade}
+\texttt{P3W8} ($35, 1500$) & $0.0060$ & \textbf{\texttt{ARM-ONLY}} & $558$ & $101$ & $0.06733\ [0.05572, 0.08115]$ & $6.64\times 10^{-4}$ \\
+\midrule
+\texttt{C43-A} ($43, 750$) & $0.0010$ & \texttt{DUAL-ISA} & $19$ & $0$ & $0.00000\ [0.00000, 0.00510]$ & $0.00\times 10^{0}$ \\
+\rowcolor{RowShade}
+\texttt{C43-A} ($43, 750$) & $0.0020$ & \texttt{DUAL-ISA} & $97$ & $1$ & $0.00133\ [0.00024, 0.00751]$ & $1.03\times 10^{-5}$ \\
+\texttt{C43-A} ($43, 750$) & $0.0030$ & \texttt{DUAL-ISA} & $148$ & $4$ & $0.00533\ [0.00208, 0.01363]$ & $4.15\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two empirical observations stand out from Table~\ref{tab:s4b-si1000}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{OSD post-processing is essential for non-LC-CSS SI1000 decoding:} At $p_{\mathrm{phys}} \in [0.001, 0.003]$, pure damped BP leaves $17$--$256$ unrecovered shots, whereas truncated-column OSD recovers $92\%$--$100\%$ of those non-convergent shots with zero residual syndrome mismatches.
+  \item \textbf{Hook overlap matters relative to code distance:} Although \texttt{C43-A} ($d = 13$) outperformed \texttt{P3W8} ($d = 12$) by $3.9\times$ at code capacity ($p = 0.06$), under un-optimized depth-9 SI1000 schedules their $95\%$ Wilson CIs overlap at $p = 0.003$ (\texttt{P3W8} $1.27\times 10^{-5}$ vs.\ \texttt{C43-A} $4.15\times 10^{-5}$), reflecting a larger maximum hook-to-witness overlap on \texttt{C43-A} ($\mathrm{max\_hook\_wit\_ov} = 2$ vs.\ $1$ on \texttt{P3W8}). Hook-minimizing schedule synthesis is therefore a clear next engineering lever.
+\end{enumerate}
+
+\section{Reproducibility, Artifact Manifest, and Limitations}
+\label{sec:repro}
+
+All code tables, explicit verified logical witnesses, and all three pure-\texttt{Init} Lean~4.37.0 libraries are included in the repository with strict SHA-256 integrity manifests:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \texttt{data/q013\_cyclic\_codes.json}, \nolinkurl{data/qudit4blk_codes.json}, \texttt{data/bivariate\_2d\_codes.json}: exact shift specifications and verified logical witnesses;
+  \item \texttt{lean/bivariate-4block/}, \texttt{lean/qudit-4block/}, \nolinkurl{lean/w7-local-pair/}: pure-\texttt{Init} Lean~4.37.0 packages with $100\%$-coverage \texttt{Audit.lean};
+  \item \texttt{repro/verify\_all.py} and \texttt{SHA256SUMS}: offline verifier checking strict file integrity, Lean hygiene ($0$ \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, or \texttt{Mathlib}), and exact commutation/non-membership of bundled witnesses.
+\end{itemize}
+To reproduce locally:
+\begin{quote}\ttfamily\scriptsize
+sha256sum -{}-strict -c SHA256SUMS\\
+python3 repro/verify\_all.py\\
+(cd lean/bivariate-4block \&\& lake build \&\& leanchecker -{}-fresh Lift LocalFrame Torus)\\
+(cd lean/qudit-4block \&\& lake build \&\& leanchecker -{}-fresh Frames Stencils)\\
+(cd lean/w7-local-pair \&\& lake build \&\& leanchecker -{}-fresh LocalPair Antipodal PairExamples)
+\end{quote}
+
+\paragraph{Explicit Limitations and Open Questions.}
+(1)~Exact BnB distance certification rests on the clean-room driver's pruning and symmetry reductions (for third-party replayable certificates with a hash-disjoint checker, see \texttt{qdist-cert}~\cite{Crick2026qdistcert});
+(2)~\texttt{C56-A} $d = 13$ exclusion remains open ($13 \le d \le 16$);
+(3)~SI1000 runs used un-optimized depth-9 schedules at $R = 3$ with three cap-truncated ARM-only points and $N = 750$/pt on \texttt{C43-A}, so no asymptotic circuit-level threshold is claimed;
+(4)~for binary $w = 8$ codes, Yu et al.~\cite{Yu2026symplectic} achieve substantially higher $k d^2 / n$ than our binary controls;
+(5)~all comparisons use a dated December~20, 2026 open-access snapshot and \textbf{priority is unassessed}.
+
+{\footnotesize\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
 }

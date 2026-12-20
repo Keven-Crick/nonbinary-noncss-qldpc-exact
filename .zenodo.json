@@ -1,6 +1,6 @@
 {
-  "title": "Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions",
-  "description": "Version 1.0.0. Strictly non-LC-CSS prime-qudit (GF(3), GF(5)) and binary (GF(2)) 4-block quantum LDPC stabilizer codes with dual-ISA (x86_64 == aarch64) exact branch-and-bound distance certificates and pure-Init Lean 4.37.0 algebraic obstruction libraries: C56-A [[224, 56, 13 <= d <= 16]]_3 (42.25..64.00), exact C43-A [[172, 43, 13]]_3 (42.25), exact P3W8 [[140, 35, 12]]_3 (36.00), P5W8 [[140, 35, 10 <= d <= 12]]_5 (25.00..36.00), C121-W7-EVEN [[121, 10, 15 <= d <= 18]]_3, and binary 2D-torus R256/T240/T256 explicitly tabulated alongside Yu et al. (arXiv:2612.29199). Priority is unassessed.",
+  "title": "Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes: Pure Lean 4 Obstructions, Dual-ISA Exact Distance Certificates, and Code-Capacity / Circuit-Level BP+OSD Decoding",
+  "description": "Version 1.1.0. Full publication-grade manuscript and verified artifacts for prime-qudit (GF(3), GF(5)) and binary 4-block strictly non-LC-CSS qLDPC stabilizer codes. Includes three pure-Init Lean 4.37.0 algebraic obstruction libraries (bivariate-4block, qudit-4block, w7-local-pair), complete dual-ISA exact BnB distance exclusion curves and witnesses (C43-A [[172,43,13]]_3 exact, P3W8 [[140,35,12]]_3 exact, C56-A [[224,56,13..16]]_3, P5W8 [[140,35,10..12]]_5, P3W6/P5W6 d=8 exact, C121-W7-EVEN d>=15, binary controls R256/T240/T256 benchmarked side-by-side against Yu et al. arXiv:2612.29199), and full dual-ISA non-CSS BP+OSD-CS-2 code-capacity and depth-9 phenomenological/SI1000 circuit-level evaluations with explicit single-ISA cap flags and failure-reversal disclosure. Priority is unassessed.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -11,7 +11,7 @@
     }
   ],
   "license": "apache-2.0",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "keywords": [
     "quantum error correction",
     "qudit qLDPC",

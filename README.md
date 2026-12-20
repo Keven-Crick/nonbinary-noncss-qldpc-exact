@@ -5,7 +5,7 @@
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(Init%20only)-1B3B6F.svg)](lean/w7-local-pair/lean-toolchain)
 
 **Author:** Keven Crick (`kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))  
-**Version:** `1.0.0` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25440583`](https://doi.org/10.5281/zenodo.25440583) (Concept DOI: [`10.5281/zenodo.25440582`](https://doi.org/10.5281/zenodo.25440582))  
+**Version:** `1.1.0` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25440583`](https://doi.org/10.5281/zenodo.25440583) (Concept DOI: [`10.5281/zenodo.25440582`](https://doi.org/10.5281/zenodo.25440582))  
 **Paper:** [`paper/main.pdf`](paper/main.pdf)  
 **Scope & Priority:** Strictly non-LC-CSS prime-qudit (`GF(3)`, `GF(5)`) and binary (`GF(2)`) 4-block quantum LDPC stabilizer codes with **dual-ISA (`x86_64 == aarch64`) exact branch-and-bound distance certificates** and **pure-`Init` Lean `4.37.0` algebraic non-LC-CSS obstruction libraries**. Practical circuit-level decoding is outside this release; no code-table claim is made. **Priority is unassessed** (dated December 20, 2026 comparison).
 
@@ -34,3 +34,11 @@ Binary `w = 8` codes here are **not** parameter-frontier claims and are **never*
 sha256sum --strict -c SHA256SUMS
 python3 repro/verify_all.py
 ```
+
+## What's New in `v1.1.0` (Full Publication-Grade Manuscript)
+
+- Upgraded `paper/main.pdf` from the initial 2-page release note to a complete publication-grade manuscript covering:
+  - Full symplectic definitions, 4-block cyclic/bivariate generator specifications, and explicit verified logical witnesses;
+  - Complete formal theorem statements and proof architectures for all three pure-`Init` Lean `4.37.0` non-LC-CSS obstruction libraries (`lean/bivariate-4block/`, `lean/qudit-4block/`, `lean/w7-local-pair/`);
+  - Weight-by-weight dual-ISA exact BnB exclusion curves (`C43-A` $D = 5 \dots 12$ `3.46B` nodes, `C56-A` $D = 5 \dots 12$ `2.60B` nodes with full 11-range shard breakdown, `P3W8` `12.90B` nodes, `C121-W7-EVEN` `1.15T` nodes);
+  - Full dual-ISA non-CSS $\mathbb{F}_2/\mathbb{F}_3$ BP+OSD-CS-2 code-capacity depolarizing tables (`69/69` exact points, rotated surface calibration, qutrit crossing $p \approx 0.12$–$0.13$) and depth-9 hook-aware phenomenological & SI1000 circuit-level tables (`50/50` dual-ISA common points, explicit single-ISA flags, and `r1` surface-code orientation failure-reversal disclosure).
