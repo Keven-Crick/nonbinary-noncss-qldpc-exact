@@ -1,0 +1,11 @@
+name = "signed_qudit"
+defaultTargets = ["Frames", "Stencils", "Audit"]
+
+[[lean_lib]]
+name = "Frames"
+
+[[lean_lib]]
+name = "Stencils"
+
+[[lean_lib]]
+name = "Audit"

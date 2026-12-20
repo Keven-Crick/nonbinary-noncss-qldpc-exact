@@ -1,0 +1,65 @@
+\begin{thebibliography}{1}
+
+\bibitem{AshikhminKnill2001}
+Alexei Ashikhmin and Emanuel Knill.
+\newblock Nonbinary quantum stabilizer codes.
+\newblock {\em IEEE Transactions on Information Theory}, 47(7):3065--3072,
+  2001.
+\newblock \url{https://doi.org/10.1109/18.959288}.
+
+\bibitem{Borah2026qudit}
+Shantom~K. Borah, Abhinav Vaishya, V.~Lalitha, and Asit~Kumar Pradhan.
+\newblock Quasi-cyclic qudit lifted product codes with almost linear minimum
+  distance.
+\newblock arXiv:2611.15952v1, \url{https://arxiv.org/abs/2611.15952}, November
+  2026.
+
+\bibitem{Bravyi2024bivariate}
+Sergey Bravyi, Andrew~W. Cross, Jay~M. Gambetta, Dmitri Maslov, Patrick Rall,
+  and Theodore~J. Yoder.
+\newblock High-threshold and low-overhead fault-tolerant quantum memory.
+\newblock {\em Nature}, 627:778--782, 2024.
+\newblock \url{https://doi.org/10.1038/s41586-024-07107-7}.
+
+\bibitem{Crick2026qutritcompact}
+Keven Crick.
+\newblock Compact strictly non-{LC}-{CSS} qutrit qldpc stabilizer codes with
+  dual-{ISA} exact distance lower bounds and {Lean 4} rigidity certificates.
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25428346},
+  December 2026.
+
+\bibitem{MouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Halla2026qudit}
+Mourad Halla.
+\newblock Qudit twisted-torus codes in the bivariate bicycle framework.
+\newblock arXiv:2602.04443v2, \url{https://arxiv.org/abs/2602.04443}, February
+  2026.
+
+\bibitem{Ketkar2006}
+Avanti Ketkar, Andreas Klappenecker, Santosh Kumar, and Pradeep~Kiran
+  Sarvepalli.
+\newblock Nonbinary stabilizer codes over finite fields.
+\newblock {\em IEEE Transactions on Information Theory}, 52(11):4892--4914,
+  2006.
+\newblock \url{https://doi.org/10.1109/TIT.2006.883612}.
+
+\bibitem{Spencer2025qudit}
+Daniel~J. Spencer, Andrew Tanggara, Tobias Haug, and Derek Khu.
+\newblock Qudit low-density parity-check codes.
+\newblock arXiv:2510.06495v2, \url{https://arxiv.org/abs/2510.06495}, October
+  2025.
+
+\bibitem{Yu2026symplectic}
+Xinyang Yu, Yanyan Chen, Shuaifan Cao, and Zhihao Zhang.
+\newblock Symplectic group-algebra quantum {LDPC} codes beyond the {CSS}
+  barrier.
+\newblock arXiv:2612.29199v1, \url{https://arxiv.org/abs/2612.29199}, December
+  2026.
+
+\end{thebibliography}

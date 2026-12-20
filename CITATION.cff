@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these qudit/binary non-LC-CSS qLDPC codes, verifiers, or Lean 4 modules, please cite them as below."
+type: software
+title: "Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions"
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/nonbinary-noncss-qldpc-exact"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - quantum error correction
+  - qudit qLDPC
+  - non-LC-CSS
+  - exact branch and bound
+  - Lean 4

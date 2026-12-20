@@ -1,0 +1,29 @@
+import Frames
+import Stencils
+#print axioms Signed.every_spec
+#print axioms Signed.laws3
+#print axioms Signed.laws5
+#print axioms Signed.identities
+#print axioms Signed.reflection_skew
+#print axioms Signed.identity_not_traceless
+#print axioms Signed.inverse_symp
+#print axioms Signed.pull_action
+#print axioms Signed.pull_involution
+#print axioms Signed.pull_traceless
+#print axioms Signed.total_invariant
+#print axioms Signed.commutes_iff
+#print axioms Signed.css_preserves
+#print axioms Signed.no_lc_css
+#print axioms Signed.no_lc_css3
+#print axioms Signed.no_lc_css5
+#print axioms Signed.cancel_value
+#print axioms Signed.push_value
+#print axioms Signed.reduction_sound
+#print axioms Signed.six_balanced
+#print axioms Signed.eight_balanced
+#print axioms Signed.universal
+#print axioms Signed.six_commutes
+#print axioms Signed.eight_commutes
+#print axioms Signed.cyclic_commutes
+#print axioms Signed.twin
+#print axioms Signed.resonant_zero

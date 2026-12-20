@@ -1,0 +1,144 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions},
+  pdfauthor={Keven Crick},
+  pdfsubject={Qudit qLDPC, Non-LC-CSS, GF(3), GF(5), Exact Branch-and-Bound, Pure-Init Lean 4}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Prime-Qudit and Binary Strictly Non-LC-CSS qLDPC Codes with Exact Distance Certificates}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Dual-ISA Lean]}}
+\newcommand{\BnbTag}{\textsf{\scriptsize\color{TealAccent}[Dual-ISA Exact BnB]}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Prime-Qudit and Binary 4-Block Strictly Non-LC-CSS qLDPC Codes with\\[4pt]
+  Dual-ISA Exact Distance Certificates and Pure Lean 4 Obstructions}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad $\F_3, \F_5, \F_2$ Symplectic + Pure \texttt{Lean~4.37.0}}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+Building on the nonbinary stabilizer framework~\cite{AshikhminKnill2001,Ketkar2006}, prior compact qutrit qLDPC certifications~\cite{Crick2026qutritcompact}, and recent binary symplectic group-algebra codes beyond CSS (Yu, Chen, Cao, and Zhang~\cite{Yu2026symplectic}, which cover $q = 2$ only), this release presents prime-qudit ($\F_3, \F_5$) and binary ($\F_2$) strictly non-LC-CSS 4-block quantum LDPC stabilizer codes together with two cleanly separated verification layers: (1)~independent clean-room dual-ISA (\texttt{x86\_64} == \texttt{aarch64}) exhaustive branch-and-bound distance certificates with byte-identical node counts, planted false controls, and verified logical witnesses; and (2)~pure-\texttt{Init} \texttt{Lean~4.37.0} algebraic non-LC-CSS obstruction libraries~\cite{MouraUllrich2021}. On prime qudits (where Yu et al.~\cite{Yu2026symplectic} has no comparator and published qudit qLDPC baselines~\cite{Spencer2025qudit,Halla2026qudit,Borah2026qudit} are CSS), dual-ISA exhaustive exclusion certifies:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{\texttt{C56-A} ($\F_3$, $w = 8$):} $[[224, 56, 13 \le d \le 16]]_3$ ($2.597\text{B}$ $d \le 12$ nodes excluded across both ISAs + verified wt-$16$ logical), giving $42.25 \le k d^2 / n \le 64.00$.
+  \item \textbf{\texttt{C43-A} ($\F_3$, $w = 8$):} Exact $[[172, 43, 13]]_3$ ($3.458\text{B}$ $d \le 12$ nodes excluded with $13/13$ \texttt{x86}=\texttt{arm} exact parity + verified wt-$13$ logical), giving exact $k d^2 / n = 42.25$.
+  \item \textbf{\texttt{P3W8} ($\F_3$, $w = 8$) and \texttt{P5W8} ($\F_5$, $w = 8$):} Exact $[[140, 35, 12]]_3$ ($12.896\text{B}$ $d = 11$ nodes excluded, exact $k d^2 / n = 36.00$) and $[[140, 35, 10 \le d \le 12]]_5$ ($5.447\text{B}$ $d = 9$ nodes excluded, $25.00 \le k d^2 / n \le 36.00$).
+  \item \textbf{\texttt{C121-W7-EVEN} ($\F_3$, $w = 7$):} $[[121, 10, 15 \le d \le 18]]_3$ ($1.148\text{T}$ $d = 14$ nodes excluded, \texttt{x86}=\texttt{arm} $64{,}571{,}991{,}606$ on \texttt{r0 q2}; $18.60 \le k d^2 / n \le 26.78$) plus a $44$-freeze pure-\texttt{Init} Lean singleton-overlap obstruction (\texttt{w7-local-pair}).
+\end{itemize}
+For binary $w = 8$ 2D-torus codes, exact dual-ISA BnB certifies \texttt{R256} $[[256, 65, 12]]_2$ ($36.56$), \texttt{T240} $[[240, 62, 11]]_2$ ($31.26$), and \texttt{T256} $[[256, 66, 10]]_2$ ($25.78$), which are explicitly tabulated side-by-side against Yu et al.~\cite{Yu2026symplectic} ($[[240, 62, 15]]_2$ at $58.12$ and $[[248, 64, 16]]_2$ at $66.06$, plus circuit-level decoding) rather than solely against the $w = 6$ Gross code~\cite{Bravyi2024bivariate}. \textbf{Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Prior-Art Framing, Dual-ISA Evidence Boundaries, and Non-Claims}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Mandatory Binary $w = 8$ Prior-Art Comparison:} Binary $w = 8$ codes here are \emph{not} parameter-frontier claims and are never benchmarked solely against the 2024 $w = 6$ Gross code ($12.0$)~\cite{Bravyi2024bivariate}. Table~\ref{tab:compare} tabulates Yu et al.~\cite{Yu2026symplectic} ($[[240, 62, 15]]_2$ at $58.12$, strictly dominating \texttt{T240}; $[[248, 64, 16]]_2$ at $66.06$, far above \texttt{R256}, alongside circuit-level decoding simulations) side-by-side. The defensible contributions here are: (a)~exact dual-ISA exhaustive BnB lower-bound certification (beyond ISD upper-bound estimates); (b)~strictly non-LC-CSS prime-qudit ($\F_3, \F_5$) constructions where Yu et al.\ is binary-only; and (c)~pure-\texttt{Init} Lean~4.37.0 algebraic non-LC-CSS obstruction libraries.
+  \item \textbf{Exact Scope and Open Intervals:} For \texttt{C56-A} ($13 \le d \le 16$), \texttt{P5W8} ($10 \le d \le 12$), and \texttt{C121-W7-EVEN} ($15 \le d \le 18$), upper bounds come from verified explicit logical operators and are never claimed as lower bounds. Practical circuit-level decoding is outside this release; no code-table claim is made. Dated December~20, 2026 comparison; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+\section{Consolidated Comparison Table (Prime-Qudit Non-LC-CSS \& Binary \texorpdfstring{$w = 8$}{w = 8})}
+\label{sec:compare}
+
+\begin{table}[!htbp]
+\centering
+\caption{Side-by-side comparison of dual-ISA exact-certified prime-qudit ($\F_3, \F_5$) and binary ($\F_2$) strictly non-LC-CSS codes against Yu et al.~\cite{Yu2026symplectic} binary $w = 8$ codes (dated December~20, 2026 snapshot; priority unassessed).}
+\label{tab:compare}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}lrrrlr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Code / Source} & \textbf{$q$} & \textbf{$w$} & \textbf{Parameters $[[n, k, d]]_q$} & \textbf{$k d^2 / n$} & \textbf{Method} & \textbf{Verification / Comparison Notes} \\
+\midrule
+\texttt{C56-A} (this work) & $3$ & $8$ & $[[224, 56, 13 \le d \le 16]]_3$ & $42.25..64.00$ & \BnbTag & $2.597\text{B}$ $d{\le}12$ nodes (\texttt{x86}=\texttt{arm}) + wt-$16$ wit; non-LC-CSS \\
+\rowcolor{RowShade}
+\texttt{C43-A} (this work) & $3$ & $8$ & $[[172, 43, 13]]_3$ (exact) & $42.25$ & \BnbTag & $3.458\text{B}$ $d{\le}12$ nodes ($13/13$ \texttt{x86}=\texttt{arm}) + wt-$13$ wit \\
+\texttt{P3W8} (this work) & $3$ & $8$ & $[[140, 35, 12]]_3$ (exact) & $36.00$ & \BnbTag & $12.896\text{B}$ $d{=}11$ nodes ($7/7$ \texttt{x86}=\texttt{arm}) + wt-$12$ wit \\
+\rowcolor{RowShade}
+\texttt{P5W8} (this work) & $5$ & $8$ & $[[140, 35, 10 \le d \le 12]]_5$ & $25.00..36.00$ & \BnbTag & $5.447\text{B}$ $d{=}9$ nodes ($6/6$ \texttt{x86}=\texttt{arm}) + wt-$12$ wit \\
+\texttt{C121-W7-EVEN} (this work) & $3$ & $7$ & $[[121, 10, 15 \le d \le 18]]_3$ & $18.60..26.78$ & \BnbTag & $1.148\text{T}$ $d{=}14$ nodes (\texttt{x86}=\texttt{arm} r0 q2) + Lean \texttt{w7-local-pair} \\
+\midrule
+Yu et al.~\cite{Yu2026symplectic} & $2$ & $8$ & $[[248, 64, 16]]_2$ & $66.06$ & Literature & Binary SGA non-CSS; circuit-level decoding in paper \\
+\rowcolor{RowShade}
+Yu et al.~\cite{Yu2026symplectic} & $2$ & $8$ & $[[240, 62, 15]]_2$ & $58.12$ & Literature & Binary SGA non-CSS; strictly dominates \texttt{T240} at $(240,62)$ \\
+\texttt{R256} (this work) & $2$ & $8$ & $[[256, 65, 12]]_2$ (exact) & $36.56$ & \BnbTag & $17.44\text{M}$ $d{\le}11$ nodes (\texttt{x86}=\texttt{arm}) + wt-$12$ wit \\
+\rowcolor{RowShade}
+\texttt{T240} (this work) & $2$ & $8$ & $[[240, 62, 11]]_2$ (exact) & $31.26$ & \BnbTag & $4.80\text{M}$ $d{\le}10$ nodes (\texttt{x86}=\texttt{arm}); dominated by Yu $(240,62,15)$ \\
+\texttt{T256} (this work) & $2$ & $8$ & $[[256, 66, 10]]_2$ (exact) & $25.78$ & \BnbTag & $736.7\text{K}$ $d{\le}9$ nodes (\texttt{x86}=\texttt{arm}) + wt-$10$ wit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pure-Init Lean 4.37.0 Non-LC-CSS Algebraic Obstructions}
+\label{sec:lean}
+
+Three self-contained pure-\texttt{Init} \texttt{Lean~4.37.0} libraries~\cite{MouraUllrich2021} accompany the code tables (\texttt{lean/w7-local-pair}, \texttt{lean/qudit-4block}, and \texttt{lean/bivariate-4block}), all passing \texttt{leanchecker -{}-fresh} on both \texttt{x86\_64} and \texttt{aarch64} with standard axioms only:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \texttt{w7-local-pair}: $44$ matching full/per-name \texttt{pp.all} freezes (\texttt{bed65b35\ldots}), $4/4$ fresh modules (\texttt{LocalPair}, \texttt{Antipodal}, \texttt{PairExamples}, \texttt{Audit}) per ISA, proving the six-row singleton-overlap non-LC-CSS obstruction for \texttt{C121-W7-EVEN} and normalized $\mathbb{Z}_{13}^2$ without full support elimination (even-translate isotropy remains desk-only; distance $d \ge 15$ comes from clean-room BnB).
+  \item \texttt{qudit-4block} (\texttt{Frames.lean}, \texttt{Stencils.lean}) and \texttt{bivariate-4block} (\texttt{Lift.lean}, \texttt{LocalFrame.lean}, \texttt{Torus.lean}): formalize the local symplectic frame rigidity and 4-block cyclic / 2D-torus stencil non-LC-CSS obstructions.
+\end{itemize}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

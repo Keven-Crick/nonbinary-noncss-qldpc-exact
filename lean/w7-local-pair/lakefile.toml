@@ -1,0 +1,14 @@
+name = "local_pair"
+defaultTargets = ["LocalPair", "Antipodal", "PairExamples", "Audit"]
+
+[[lean_lib]]
+name = "LocalPair"
+
+[[lean_lib]]
+name = "Antipodal"
+
+[[lean_lib]]
+name = "PairExamples"
+
+[[lean_lib]]
+name = "Audit"

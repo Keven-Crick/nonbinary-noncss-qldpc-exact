@@ -1,0 +1,14 @@
+name = "torus_four"
+defaultTargets = ["LocalFrame", "Lift", "Torus", "Audit"]
+
+[[lean_lib]]
+name = "LocalFrame"
+
+[[lean_lib]]
+name = "Lift"
+
+[[lean_lib]]
+name = "Torus"
+
+[[lean_lib]]
+name = "Audit"
